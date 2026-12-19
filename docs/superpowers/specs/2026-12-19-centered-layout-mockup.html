@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette — option A, v3</title>
+<style>
+  :root {
+    --primary: #1B2A4A;
+    --accent: #336D93;
+    --bg: #F8F9FA;
+    --surface: #F0F4F8;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --rule: #E2E8F0;
+    --col: 58rem;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+  a { color: inherit; }
+
+  /* Mockup chrome (not part of the site) */
+  .chrome { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .6rem 1rem; background: #111827; color: #E5E7EB; font-size: .8125rem; }
+  .chrome strong { color: #fff; }
+  .chrome button { font: inherit; padding: .35rem .8rem; border-radius: 999px; border: 1px solid #4B5563; background: transparent; color: #E5E7EB; cursor: pointer; }
+  .chrome button[aria-pressed="true"] { background: #fff; color: #111827; border-color: #fff; }
+  .chrome span { margin-left: auto; color: #9CA3AF; }
+
+  .col { max-width: var(--col); margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Site nav */
+  .nav { background: var(--primary); color: #fff; }
+  .nav .col { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-top: 1rem; padding-bottom: 1rem; }
+  .brand { font-size: 1.25rem; font-weight: 600; text-decoration: none; margin-right: auto; }
+  .nav a.link { text-decoration: none; font-size: .9375rem; color: rgba(255,255,255,.8); }
+  .nav a.link:hover { color: #fff; }
+  .lang { font-size: .8125rem; color: rgba(255,255,255,.7); }
+  .lang b { color: #fff; }
+
+  /* Hero */
+  .hero { background: radial-gradient(ellipse at 50% 40%, #243758 0%, #1B2A4A 70%); color: #fff; }
+  .hero .col { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .hero .fit { container-type: inline-size; }
+  .hero h1 { margin: 0 0 1.5rem; font-size: 1.375rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  /* One line that spans the column exactly: the font size follows the column width. */
+  @media (min-width: 48rem) { .hero h1 { white-space: nowrap; font-size: 2.98cqw; } }
+  .btn { display: inline-block; padding: .55rem 1.1rem; border: 1px solid currentColor; border-radius: .5rem; font-size: .9375rem; font-weight: 500; text-decoration: none; }
+  .btn.dark { color: var(--primary); }
+
+  /* Sub-page header strip */
+  .strip { background: var(--primary); color: #fff; }
+  .strip .col { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+  .strip h1 { margin: 0; font-size: 1.875rem; font-weight: 600; }
+
+  /* Blocks */
+  section.block { padding: 3rem 0 0; }
+  section.block:last-of-type { padding-bottom: 4rem; }
+  h2 { margin: 0 0 .35rem; font-size: 1.5rem; font-weight: 600; color: var(--primary); }
+  .sub { margin: 0 0 1.5rem; color: var(--muted); }
+  h2 + .list { margin-top: 1.25rem; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .list > li { padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  h3 { margin: 0 0 .4rem; font-size: 1.125rem; font-weight: 600; color: var(--primary); }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
+  p { margin: 0 0 .6rem; }
+  .list p:last-child { margin-bottom: 0; }
+  .muted { color: var(--muted); }
+  .more { display: inline-block; margin-top: 1.1rem; color: var(--accent); font-weight: 500; text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+
+  /* Timeline rows: date on the left, content on the right */
+  .row { display: grid; grid-template-columns: 11.5rem 1fr; gap: .25rem 1.25rem; }
+  .when { color: var(--muted); font-size: .875rem; padding-top: .15rem; font-variant-numeric: tabular-nums; }
+  .who { font-weight: 600; color: var(--primary); }
+  .who span { font-weight: 500; color: var(--accent); }
+  @media (max-width: 40rem) { .row { grid-template-columns: 1fr; } }
+
+  /* Merged page */
+  dl.skills { margin: 1.25rem 0 0; border-top: 1px solid var(--rule); }
+  dl.skills > div { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  dl.skills dt { font-weight: 600; color: var(--primary); }
+  dl.skills dt small { margin-left: .5rem; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+  dl.skills dd { margin: .25rem 0 0; color: var(--muted); }
+  details { margin-top: .75rem; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 500; font-size: .9375rem; }
+  details h4 { margin: 1rem 0 .35rem; font-size: .875rem; font-weight: 600; color: var(--primary); }
+  details ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .9375rem; }
+  .logos { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--muted); font-weight: 600; opacity: .75; }
+
+  footer { margin-top: 3rem; background: var(--primary); color: rgba(255,255,255,.75); font-size: .875rem; }
+  footer .col { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  footer span:first-child { margin-right: auto; }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <strong>Maquette · option A · v3</strong>
+  <button type="button" data-view="home" aria-pressed="true">Accueil</button>
+  <button type="button" data-view="exp" aria-pressed="false">Expériences (pages fusionnées)</button>
+  <span>Cette barre ne fait pas partie du site</span>
+</div>
+
+<!-- ============ HOME ============ -->
+<div id="view-home">
+  <header class="nav">
+    <div class="col">
+      <a class="brand" href="#">Gambetech</a>
+      <a class="link" href="#">Réalisations</a>
+      <a class="link" href="#">Expériences</a>
+      <a class="link" href="#">Idées &amp; Opinions</a>
+      <span class="lang"><b>FR</b> / EN</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="col">
+      <div class="fit"><h1>Architecture - Planification - Conception - Intégration de Systèmes</h1></div>
+      <a class="btn" href="#">Échanger sur LinkedIn</a>
+    </div>
+  </div>
+
+  <main class="col">
+    <section class="block">
+      <h2>Réalisations</h2>
+      <ul class="list">
+        <li>
+          <h3><a href="#">Annuaire Lingerie Africa</a></h3>
+          <p class="muted">LINGERIE AFRICA organise un salon panafricain de la lingerie. Sa prochaine édition, SILA 2027, se tient à Abidjan le 6 février 2027.</p>
+          <p>D'abord, une démo des informations du Google Form en lecture seule a servi à obtenir un partenariat de principe du salon. La plateforme complète et le remplacement du Google Form ont suivi.</p>
+        </li>
+        <li>
+          <h3><a href="#">Sportifs Prometteurs</a></h3>
+          <p class="muted">Sportifs Prometteurs est une association loi 1901 créée en 2023 à Aix-en-Provence. Elle accompagne de jeunes sportifs, en tennis notamment, qui ont un projet sportif et familial fort et veulent devenir professionnels. Elle les conseille et finance une partie de leurs entraînements et de leurs déplacements.</p>
+          <p>getsp est une application web pour le staff de l'association.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Expériences</h2>
+      <ul class="list">
+        <li class="row"><span class="when">Mai 2022 – Mars 2025</span><div><div class="who">Slashup Studio <span>· MAIF International</span></div><p class="muted">Conception et implémentation d'un Système d'Information de brooker d'assurance Européen</p></div></li>
+        <li class="row"><span class="when">Mars 2021 – Mai 2022</span><div><div class="who">S2I Méditerranée <span>· Monext</span></div><p class="muted">Conception, implémentation, Intégration d'un module de traitement de paiement</p></div></li>
+        <li class="row"><span class="when">Juin 2018 – Mars 2020</span><div><div class="who">Devoteam <span>· Ditto Bank et Services</span></div><p class="muted">Conception, implémentation, Intégration d'applications métiers</p></div></li>
+        <li class="row"><span class="when">Janvier 2015 – Février 2016</span><div><div class="who">Accenture <span>· La Banque Postale</span></div><p class="muted">Architecture, Conception, Développement</p></div></li>
+        <li class="row"><span class="when">Février 2012 – Novembre 2014</span><div><div class="who">Accenture <span>· Société Générale</span></div><p class="muted">Conception, Gestion des Livraisons, Développement</p></div></li>
+        <li class="row"><span class="when">Mai 2007 – Juillet 2011</span><div><div class="who">SOPRA Group <span>· Bouygues Telecom</span></div><p class="muted">Conception, implémentation, Intégration d'applications métiers</p></div></li>
+      </ul>
+      <a class="more" href="#" data-goto="exp">Expertises et missions en détail →</a>
+    </section>
+
+    <section class="block">
+      <h2>Idées et Opinions</h2>
+      <p class="sub">...et autres questions existentielles sur la technologie, la science et la vie de tous les jours</p>
+      <ul class="list">
+        <li class="row"><span class="when">6 mai 2025</span><div><h3><a href="#">My Go-To Stack and Free Tools That Power It</a></h3><p class="muted">How I go from zero to production-ready apps using a lean tech stack, generous free tiers, and AI-powered IDEs—while staying focused on building actual solutions.</p></div></li>
+        <li class="row"><span class="when">6 mai 2025</span><div><h3><a href="#">Side Projects Helped Me Grow While Giving Back</a></h3><p class="muted">Some of the most promising things I've worked on lately didn't start as business ideas. They started as community projects—things I built on the side, for causes I care about, using the same tools and mindset I apply to commercial products.</p></div></li>
+      </ul>
+      <a class="more" href="#">Voir tous les articles →</a>
+    </section>
+  </main>
+
+  <footer><div class="col"><span>Gambetech © 2026 All rights reserved.</span><span>Mentions légales</span><span>LinkedIn</span><span>GitHub</span></div></footer>
+</div>
+
+<!-- ============ MERGED EXPERIENCES PAGE ============ -->
+<div id="view-exp" hidden>
+  <header class="nav">
+    <div class="col">
+      <a class="brand" href="#" data-goto="home">Gambetech</a>
+      <a class="link" href="#">Réalisations</a>
+      <a class="link" href="#" style="color:#fff">Expériences</a>
+      <a class="link" href="#">Idées &amp; Opinions</a>
+      <span class="lang"><b>FR</b> / EN</span>
+    </div>
+  </header>
+  <div class="strip"><div class="col"><h1>Expériences</h1></div></div>
+
+  <main class="col">
+    <section class="block">
+      <h2>15+ années d'expérience</h2>
+      <p class="sub">Ouvert au marché. Freelance/CDI. Basé à Aix-en-Provence</p>
+      <p>Banque de détail · Assurance · Monétique · Télécom · Énergie</p>
+      <a class="btn dark" href="#">Échanger sur LinkedIn</a>
+    </section>
+
+    <section class="block">
+      <h2>Expertises</h2>
+      <dl class="skills">
+        <div><dt>Vision Produit <small>Expérimenté</small></dt><dd>Définition et mise en œuvre de la stratégie produit côté backend avec un fort focus sur le modèle, l'ergonomie et la performance</dd></div>
+        <div><dt>Gestion de projet technique <small>Expérimenté</small></dt><dd>Pilotage et implémentation de projets techniques de la conception au déploiement</dd></div>
+        <div><dt>Développement full-stack <small>Expérimenté</small></dt><dd>Sensibilité à une approche de développement cloud natif. Langages de programmation : Java 8+, JavaScript (ES6+), TypeScript, Python, SQL.</dd></div>
+        <div><dt>Environnement agile et apprenant <small>Expérimenté</small></dt><dd>Capacité à évoluer dans un cadre collaboratif et orienté vers le client, avec une capacité d'apprentissage continue.</dd></div>
+        <div><dt>Compétences Techniques Complémentaires</dt><dd>Atlassian (Confluence, Jira, Trello), Spring Boot, Spring framework, Quarkus, Maven, Github, Gitlab, Bitbucket, Vercel, Google Cloud, AWS, Oracle Cloud.</dd></div>
+      </dl>
+    </section>
+
+    <section class="block">
+      <h2>Références professionnelles</h2>
+      <ul class="list">
+        <li class="row">
+          <span class="when">Mai 2022 – Mars 2025</span>
+          <div>
+            <div class="who">Slashup Studio <span>· MAIF International</span></div>
+            <p>Conception et implémentation d'un Système d'Information de brooker d'assurance Européen</p>
+            <p class="muted">le Groupe MAIF s'est donné pour mission d'accélérer la transition vers une mobilité plus durable en créant une plateforme de courtage pan-européenne à destination des plateformes de mobilités.</p>
+            <p><strong>Rôle :</strong> <span class="muted">Référent technique responsable des décisions architecturales et de la coordination de l'équipe technique</span></p>
+            <details open>
+              <summary>Tâches, technologies, résultats</summary>
+              <h4>Tâches</h4>
+              <ul>
+                <li>Conception et Implémentation du catalogue et du portail d'API Assuranciels.</li>
+                <li>Conception, Implémentation, Configuration du socle d'architecture fonctionnelle et technique de la plateforme.</li>
+                <li>Conception, Implementation des Systèmes d'authentication et d'authorization avec Auth0 et Spring Security</li>
+                <li>Optimisation de la performance de l'application et des temps de chargement</li>
+                <li>Mise en oeuvre de l'expérience développeur et de la livraison continue</li>
+                <li>Coordination des développeurs</li>
+              </ul>
+              <h4>Technologies</h4>
+              <ul>
+                <li>protocols &amp; Standards: REST, OAuth2, JSON, OpenAPI, Modular Monolith, Microservices, Change Data Capture</li>
+                <li>stacks: Postgres, Redis, Java 17, Spring boot 3.x, Spring framework 6.x, Spring Security, NextJS</li>
+                <li>Continous Delivery: Git, Gitlab CI, SonarCloud, Docker, NodeJS</li>
+                <li>cloud provider: CleverCloud, Auth0</li>
+                <li>RemoteTeam collaboration: Atlassian: Jira - Confluence, Slack, Teams</li>
+              </ul>
+              <h4>Résultats</h4>
+              <ul>
+                <li>Plateforme de courtage pan-européenne mise en production en Juillet 2022.</li>
+                <li>9M de polices d'assurance souscrites</li>
+                <li>15 partenaires européens intégrés (gestionnaire de sinistres,assisteurs,assureurs)</li>
+                <li>5 produits d'assurance pour les nouvelles formes de mobilité intégrés</li>
+                <li>Full remote</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+        <li class="row"><span class="when">Mars 2021 – Mai 2022</span><div><div class="who">S2I Méditerranée <span>· Monext</span></div><p>Conception, implémentation, Intégration d'un module de traitement de paiement</p><p><strong>Rôle :</strong> <span class="muted">Concepteur et Développeur de la solution</span></p><details><summary>Tâches, technologies, résultats</summary><p class="muted" style="margin-top:.75rem">(contenu existant de la mission, inchangé)</p></details></div></li>
+        <li class="row"><span class="when">Juin 2018 – Mars 2020</span><div><div class="who">Devoteam <span>· Ditto Bank et Services</span></div><p>Conception, implémentation, Intégration d'applications métiers</p><p><strong>Rôle :</strong> <span class="muted">Intégré en tant Team Leader de l'équipe responsable du Référentiel des Tiers</span></p><details><summary>Tâches, technologies, résultats</summary><p class="muted" style="margin-top:.75rem">(contenu existant de la mission, inchangé)</p></details></div></li>
+        <li class="row"><span class="when">Janvier 2015 – Février 2016</span><div><div class="who">Accenture <span>· La Banque Postale</span></div><p>Architecture, Conception, Développement</p><p><strong>Rôle :</strong> <span class="muted">Accompagnement de l'équipe d'architecture du SI de la banque en tant que Concepteur, Développeur, Référent</span></p><details><summary>Tâches, technologies, résultats</summary><p class="muted" style="margin-top:.75rem">(contenu existant de la mission, inchangé)</p></details></div></li>
+        <li class="row"><span class="when">Février 2012 – Novembre 2014</span><div><div class="who">Accenture <span>· Société Générale</span></div><p>Conception, Gestion des Livraisons, Développement</p><p><strong>Rôle :</strong> <span class="muted">Concepteur, Développeur et responsable de Release pour un portail Java EE 5, déployé sur Oracle Weblogic Portal et implémenté avec Spring Framework, Spring Webflow et JSF.</span></p><details><summary>Tâches, technologies, résultats</summary><p class="muted" style="margin-top:.75rem">(contenu existant de la mission, inchangé)</p></details></div></li>
+        <li class="row"><span class="when">Mai 2007 – Juillet 2011</span><div><div class="who">SOPRA Group - Division Télécoms et Médias <span>· Bouygues Telecom</span></div><p>Conception, implémentation, Intégration d'applications métiers</p><p><strong>Rôle :</strong> <span class="muted">Ingénieur d'études et développements</span></p><details><summary>Tâches, technologies, résultats</summary><p class="muted" style="margin-top:.75rem">(contenu existant de la mission, inchangé)</p></details></div></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>Clients et partenaires</h2>
+      <ul class="logos">
+        <li>[logo MAIF International]</li><li>[logo Monext]</li><li>[logo Accenture]</li><li>[logo Société Générale]</li><li>[logo Sopra Steria]</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="col"><span>Gambetech © 2026 All rights reserved.</span><span>Mentions légales</span><span>LinkedIn</span><span>GitHub</span></div></footer>
+</div>
+
+<script>
+  (function () {
+    var views = { home: document.getElementById("view-home"), exp: document.getElementById("view-exp") };
+    var buttons = document.querySelectorAll(".chrome button");
+    function show(name) {
+      Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === name)); });
+      window.scrollTo(0, 0);
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.view); }); });
+    document.querySelectorAll("[data-goto]").forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); show(a.dataset.goto); });
+    });
+    document.querySelectorAll('a[href="#"]:not([data-goto])').forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); });
+    });
+  })();
+</script>
+</body>
+</html>
