@@ -5,9 +5,8 @@ const translations: Record<Locale, Record<string, string>> = {
     // Site
     "site.title": "Gambetech",
 
-    // Nav (4 keys)
+    // Nav (3 keys)
     "nav.work": "Réalisations",
-    "nav.expertises": "Expertises",
     "nav.experiences": "Expériences",
     "nav.blog": "Idées & Opinions",
 
@@ -45,10 +44,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "blog.emptyState": "Aucun article pour le moment. Revenez bientôt !",
     "blog.viewAll": "Voir tous les articles",
 
-    // Footer (10 keys)
+    // Footer (9 keys)
     "footer.tagline": "Éditeur de logiciels de niche",
     "footer.col1.title": "Gambetech",
-    "footer.col1.expertises": "Expertises",
     "footer.col1.experiences": "Expériences",
     "footer.col2.title": "Initiative",
     "footer.col2.products": "Produits",
@@ -149,9 +147,8 @@ const translations: Record<Locale, Record<string, string>> = {
     // Site
     "site.title": "Gambetech",
 
-    // Nav (4 keys)
+    // Nav (3 keys)
     "nav.work": "Work",
-    "nav.expertises": "Expertise",
     "nav.experiences": "Experience",
     "nav.blog": "Ideas & Opinions",
 
@@ -189,10 +186,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "blog.emptyState": "No articles yet. Come back soon!",
     "blog.viewAll": "View all articles",
 
-    // Footer (10 keys)
+    // Footer (9 keys)
     "footer.tagline": "Niche software publisher",
     "footer.col1.title": "Gambetech",
-    "footer.col1.expertises": "Expertise",
     "footer.col1.experiences": "Experience",
     "footer.col2.title": "Initiative",
     "footer.col2.products": "Products",
