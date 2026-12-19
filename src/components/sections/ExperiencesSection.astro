@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import MissionRow from "../MissionRow.astro";
+import { t, type Locale } from "../../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "fr" } = Astro.props;
+const prefix = locale === "en" ? "/en" : "";
+const projects = (await getCollection("projects")).sort((a, b) => a.data.key - b.data.key);
+---
+
+<section id="experiences" class="pt-12 scroll-mt-20 reveal">
+  <div class="page-col">
+    <h2 class="text-2xl font-semibold text-primary mb-5">{t("home.experiences.title", locale)}</h2>
+    <ul class="rule-list">
+      {projects.map((project) => (
+        <li><MissionRow project={project.data} locale={locale} /></li>
+      ))}
+    </ul>
+    <a href={`${prefix}/experiences`} class="inline-flex items-center min-h-11 mt-2 font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded">{t("home.experiences.more", locale)}<span aria-hidden="true">&nbsp;→</span></a>
+  </div>
+</section>

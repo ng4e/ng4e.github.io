@@ -1,4 +1,5 @@
-// Checks on the built site (docs/architecture/case-studies.md §7, rules C1–C13).
+// Checks on the built site (docs/architecture/case-studies.md §7, rules C1–C18; C9 and C13 went
+// with the home metrics band they read).
 // Node only, no dependency: walks <dir>/**/*.html and reads it with regexes and string search.
 //
 //   node scripts/check-dist.mjs [dir] [--all]
@@ -16,6 +17,14 @@ const SLUGS = ["annuaire-lingerie-africa", "pronocdm", "sportifs-prometteurs", "
 const HOMES = ["/", "/en/"];
 const LEGAL = ["/mentions-legales/", "/en/legal-notice/"];
 const EXPERIENCES = ["/experiences/", "/en/experiences/"];
+// Centred-column layout (docs/superpowers/specs/2026-12-19-centered-layout-design.md, rules C14–C18).
+const STATEMENT = {
+  "/": "Architecture - Planification - Conception - Intégration de Systèmes",
+  "/en/": "Architecture - Planning - Design - Systems Integration",
+};
+const PRODUCT_INDEXES = ["/products/", "/en/products/"];
+const OLD_EXPERTISES = { "/expertises/": "/experiences", "/en/expertises/": "/en/experiences" };
+const WIDTH_CLASSES = ["max-w-7xl", "max-w-4xl", "max-w-3xl", "max-w-2xl"];
 
 const args = process.argv.slice(2);
 const all = args.includes("--all");
@@ -61,6 +70,30 @@ function text(html) {
 }
 
 const mainOf = (html) => html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+
+// The first <name …>…</name> whose opening tag matches `where` (elements of that name must not nest).
+function element(html, name, where = () => true) {
+  const re = new RegExp(`<${name}\\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\\s\\S]*?)<\\/${name}>`, "gi");
+  for (const [, a, inner] of html.matchAll(re)) {
+    const map = attrs(a);
+    if (where(map)) return { attrs: map, inner };
+  }
+  return undefined;
+}
+const elements = (html, name, where = () => true) => {
+  const re = new RegExp(`<${name}\\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\\s\\S]*?)<\\/${name}>`, "gi");
+  return [...html.matchAll(re)].map(([, a, inner]) => ({ attrs: attrs(a), inner })).filter((e) => where(e.attrs));
+};
+const classes = (t) => (t.attrs.get("class") ?? "").split(/\s+/).filter(Boolean);
+const hasClass = (html, name) => tags(html).some((t) => classes(t).includes(name));
+const count = (html, re) => (html.match(re) ?? []).length;
+const langOf = (html) => tags(html).find((t) => t.name === "html")?.attrs.get("lang");
+// True when the ids appear in `html` in that order (each once is not required, first occurrence counts).
+function inOrder(html, ids) {
+  const all = tags(html).map((t) => t.attrs.get("id"));
+  const at = ids.map((id) => all.indexOf(id));
+  return at.every((i, n) => i >= 0 && (n === 0 || i > at[n - 1]));
+}
 
 // ---------- loading dist ----------
 
@@ -240,22 +273,6 @@ const rules = [
     },
   },
   {
-    id: "C9",
-    enabled: true, // WEB-IMPL-03: on
-    title: "data-product-count on the homes equals the product case studies in dist/",
-    run() {
-      const products = new Set(caseStudies.filter((p) => p.kind === "product").map((p) => p.slug)).size;
-      for (const home of HOMES) {
-        const p = byPath.get(home);
-        const counts = p ? tags(p.html).filter((t) => t.attrs.has("data-product-count")) : [];
-        if (counts.length === 0) fail("C9", p?.file ?? home, "no data-product-count");
-        for (const t of counts)
-          if (t.attrs.get("data-product-count") !== String(products))
-            fail("C9", p.file, `data-product-count="${t.attrs.get("data-product-count")}", ${products} product page(s)`);
-      }
-    },
-  },
-  {
     id: "C10",
     enabled: true, // WEB-IMPL-05: on
     title: "legal pages carry the company's legal details",
@@ -320,24 +337,141 @@ const rules = [
     },
   },
   {
-    id: "C13",
-    enabled: true, // WEB-IMPL-17: on
-    title: "visible product count on the homes equals data-product-count",
+    id: "C14",
+    enabled: true, // centred-layout plan, Task 5
+    title: "every page lays out in the column",
+    run() {
+      for (const p of pages) {
+        if (!/<main\b/i.test(p.html)) continue; // redirect pages have no <main>
+        for (const t of tags(p.html))
+          for (const c of classes(t)) if (WIDTH_CLASSES.includes(c)) fail("C14", p.file, `<${t.name}> carries ${c}`);
+        const parts = {
+          "#navbar": element(p.html, "nav", (a) => a.get("id") === "navbar")?.inner,
+          "<main>": mainOf(p.html),
+          "<footer>": element(p.html, "footer")?.inner,
+        };
+        for (const [name, html] of Object.entries(parts))
+          if (!html || !hasClass(html, "page-col")) fail("C14", p.file, `${name} has no .page-col`);
+      }
+    },
+  },
+  {
+    id: "C15",
+    enabled: true, // centred-layout plan, Task 3
+    title: "home outline: statement, then realisations, experiences, blog; no metrics",
     run() {
       for (const home of HOMES) {
         const p = byPath.get(home);
-        if (!p) { fail("C13", home, "page missing"); continue; }
-        const count = tags(p.html).find((t) => t.attrs.has("data-product-count"))?.attrs.get("data-product-count");
-        const metrics = [...p.html.matchAll(/<p\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/p>/gi)]
-          .map(([, a, inner]) => ({ id: attrs(a).get("data-metric"), text: text(inner) }))
-          .filter((m) => m.id !== undefined);
-        const products = metrics.find((m) => m.id === "products");
-        if (!products) fail("C13", p.file, 'no <p data-metric="products">');
-        else if (products.text !== count)
-          fail("C13", p.file, `products reads "${products.text}", data-product-count="${count ?? "(none)"}"`);
-        for (const m of metrics)
-          if (m.text === "" || m.text === "0") fail("C13", p.file, `data-metric="${m.id}" reads "${m.text}"`);
+        if (!p) { fail("C15", home, "page missing"); continue; }
+        const main = mainOf(p.html);
+        const h1 = element(main, "h1");
+        if (!h1) fail("C15", p.file, "no <h1> in <main>");
+        else if (text(h1.inner).normalize("NFC") !== STATEMENT[home])
+          fail("C15", p.file, `<h1> reads "${text(h1.inner)}"`);
+        if (!inOrder(main, ["realisations", "experiences", "blog"]))
+          fail("C15", p.file, "ids realisations, experiences, blog are not in <main> in that order");
+        for (const t of tags(p.html)) {
+          for (const a of ["data-metric", "data-product-count"]) if (t.attrs.has(a)) fail("C15", p.file, `<${t.name} ${a}>`);
+          if (["secteurs", "chiffres"].includes(t.attrs.get("id"))) fail("C15", p.file, `id="${t.attrs.get("id")}"`);
+        }
+        const exp = element(main, "section", (a) => a.get("id") === "experiences")?.inner ?? "";
+        const missions = tags(exp).filter((t) => t.attrs.has("data-mission"));
+        if (missions.length === 0) fail("C15", p.file, "#experiences has no [data-mission]");
+        if (!links(exp).some((l) => /\/experiences\/?$/.test(l.attrs.get("href") ?? "")))
+          fail("C15", p.file, "#experiences has no link to the experiences page");
+        const lang = langOf(p.html);
+        if (lang !== "fr")
+          for (const t of missions)
+            if (t.attrs.get("lang") !== "fr") fail("C15", p.file, `mission ${t.attrs.get("data-mission")} has no lang="fr"`);
+        // A post in another language than the page: its body cell says so.
+        const foreign = tags(main).filter((t) => t.attrs.has("data-post") && t.attrs.get("data-lang") !== lang);
+        const marked = tags(main).filter((t) => t.attrs.has("data-post-body") && t.attrs.has("lang") && t.attrs.get("lang") !== lang);
+        if (foreign.length !== marked.length)
+          fail("C15", p.file, `${foreign.length} post(s) in another language, ${marked.length} carry lang`);
       }
+    },
+  },
+  {
+    id: "C16",
+    enabled: true, // centred-layout plan, Task 3
+    title: "réalisations entries are a title and two paragraphs, no technologies",
+    run() {
+      for (const path of [...HOMES, ...PRODUCT_INDEXES]) {
+        const p = byPath.get(path);
+        if (!p) { fail("C16", path, "page missing"); continue; }
+        const en = path.startsWith("/en/");
+        const entries = elements(mainOf(p.html), "article", (a) => a.has("data-case-study-entry"));
+        if (entries.length === 0) fail("C16", p.file, "no <article data-case-study-entry>");
+        const slugs = entries.map((e) => e.attrs.get("data-case-study-entry"));
+        if (HOMES.includes(path) && [...slugs].sort().join() !== [...published].sort().join())
+          fail("C16", p.file, `entries [${slugs.join(", ")}], published [${published.join(", ")}]`);
+        for (const e of entries) {
+          const slug = e.attrs.get("data-case-study-entry");
+          const as = links(e.inner);
+          const url = en ? `/en/work/${slug}/` : `/realisations/${slug}/`;
+          if (as.length !== 1 || as[0].attrs.get("href") !== url)
+            fail("C16", p.file, `${slug}: links [${as.map((l) => l.attrs.get("href")).join(", ")}], expected only ${url}`);
+          const ps = count(e.inner, /<p[\s>]/gi);
+          if (ps !== 2) fail("C16", p.file, `${slug}: ${ps} <p>, expected 2`);
+          if (/<(?:ul|ol|li)[\s>]/i.test(e.inner)) fail("C16", p.file, `${slug}: contains a list`);
+        }
+      }
+    },
+  },
+  {
+    id: "C17",
+    enabled: true, // centred-layout plan, Task 4
+    title: "merged experiences page: expertises, references, clients; folded mission detail",
+    run() {
+      for (const path of EXPERIENCES) {
+        const p = byPath.get(path);
+        if (!p) { fail("C17", path, "page missing"); continue; }
+        const main = mainOf(p.html);
+        if (!inOrder(main, ["expertises", "references", "clients"]))
+          fail("C17", p.file, "ids expertises, references, clients are not in <main> in that order");
+        const all = tags(main);
+        if (!all.some((t) => t.attrs.has("data-expertise"))) fail("C17", p.file, "no [data-expertise]");
+        if (/<svg\b/i.test(main)) fail("C17", p.file, "<svg> in <main>");
+        const missions = all.filter((t) => t.attrs.has("data-mission"));
+        const details = all.filter((t) => t.name === "details");
+        if (missions.length === 0 || details.length !== missions.length)
+          fail("C17", p.file, `${missions.length} mission(s), ${details.length} <details>`);
+        for (const d of details) if (d.attrs.has("open")) fail("C17", p.file, "<details open>");
+        for (const m of missions) {
+          if (!m.attrs.get("id")) fail("C17", p.file, `mission ${m.attrs.get("data-mission")} has no id`);
+          if (langOf(p.html) !== "fr" && m.attrs.get("lang") !== "fr")
+            fail("C17", p.file, `mission ${m.attrs.get("data-mission")} has no lang="fr"`);
+        }
+        const clients = element(main, "section", (a) => a.get("id") === "clients")?.inner ?? "";
+        const imgs = tags(clients).filter((t) => t.name === "img");
+        if (imgs.length === 0) fail("C17", p.file, "#clients has no <img>");
+        for (const i of imgs) if (!i.attrs.get("alt")?.trim()) fail("C17", p.file, `logo ${i.attrs.get("src")} has no alt`);
+        if (!links(main).some((l) => isLinkedIn(l.attrs.get("href")) && l.attrs.get("data-umami-event-placement") === "experiences"))
+          fail("C17", p.file, 'no LinkedIn link with data-umami-event-placement="experiences" in <main>');
+      }
+    },
+  },
+  {
+    id: "C18",
+    enabled: true, // centred-layout plan, Task 4
+    title: "old Expertises URLs redirect; nothing links to them; not in the sitemap",
+    run() {
+      for (const [from, to] of Object.entries(OLD_EXPERTISES)) {
+        const p = byPath.get(from);
+        if (!p) { fail("C18", from, "page missing"); continue; }
+        const refresh = tags(p.html).find((t) => t.name === "meta" && t.attrs.get("http-equiv")?.toLowerCase() === "refresh");
+        const content = refresh?.attrs.get("content") ?? "";
+        if (!new RegExp(`url=${to}/?$`, "i").test(content.trim()))
+          fail("C18", p.file, `meta refresh content "${content}", expected a redirect to ${to}`);
+      }
+      for (const p of pages) {
+        if (p.path in OLD_EXPERTISES) continue;
+        for (const l of links(p.html))
+          if (/\/expertises\/?$/.test(l.attrs.get("href") ?? "")) fail("C18", p.file, `link to ${l.attrs.get("href")}`);
+      }
+      const sitemap = join(dir, "sitemap-0.xml");
+      if (!existsSync(sitemap)) fail("C18", "sitemap-0.xml", "missing");
+      else if (/expertises/.test(readFileSync(sitemap, "utf8"))) fail("C18", "sitemap-0.xml", "lists an expertises URL");
     },
   },
 ];

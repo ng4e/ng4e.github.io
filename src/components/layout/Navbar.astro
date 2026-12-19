@@ -13,7 +13,6 @@ const prefix = locale === "en" ? "/en" : "";
 
 const navLinks = [
     { label: t("nav.work", locale), href: isLanding ? `${prefix}/#realisations` : `${prefix}/products` },
-    { label: t("nav.expertises", locale), href: `${prefix}/expertises` },
     { label: t("nav.experiences", locale), href: `${prefix}/experiences` },
     { label: t("nav.blog", locale), href: isLanding ? `${prefix}/#blog` : `${prefix}/blog` },
 ];
@@ -23,11 +22,12 @@ const enUrl = alternatePath(pathname, "en");
 ---
 
 <nav id="navbar" class:list={["fixed top-0 w-full z-50 transition-all duration-300", !isLanding && "scrolled"]}>
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        <a href={prefix || "/"} class="text-2xl font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded">
+    <div class="page-col h-16 flex items-center">
+        <a href={prefix || "/"} data-nav-logo class="text-2xl font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded">
             <span class="nav-logo text-white transition-colors duration-300">Gt</span>
         </a>
-        <div class="hidden md:flex items-center gap-8">
+        {/* Links, then FR/EN last: its right edge is the column's right edge. */}
+        <div class="hidden md:flex items-center gap-8 ml-auto">
             {navLinks.map(link => (
                 <a
                     href={link.href}
@@ -41,12 +41,14 @@ const enUrl = alternatePath(pathname, "en");
                 </a>
             ))}
         </div>
-        <div class="hidden md:flex items-center gap-1 ml-4 text-sm font-semibold">
+        <div data-lang-switch class="hidden md:flex items-center gap-1 ml-8 text-sm font-semibold">
             <a href={frUrl} aria-label={locale === "fr" ? "Francais (langue actuelle)" : "Francais"} class:list={["transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded", locale === "fr" ? "text-white" : "text-white/70 hover:text-white"]}>FR</a>
             <span class="text-white/30">|</span>
             <a href={enUrl} aria-label={locale === "en" ? "English (current language)" : "English"} class:list={["transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded", locale === "en" ? "text-white" : "text-white/70 hover:text-white"]}>EN</a>
         </div>
-        <MobileMenu client:media="(max-width: 768px)" links={navLinks} currentLocale={locale} frUrl={frUrl} enUrl={enUrl} />
+        <div class="ml-auto md:hidden">
+            <MobileMenu client:media="(max-width: 768px)" links={navLinks} currentLocale={locale} frUrl={frUrl} enUrl={enUrl} />
+        </div>
     </div>
 </nav>
 

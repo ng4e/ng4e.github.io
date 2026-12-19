@@ -8,7 +8,7 @@ const locale = (Astro.currentLocale ?? "en") as Locale;
 
 <Layout title={`${t("legal.title", locale)} - Gambetech`} description={t("legal.pageDesc", locale)} headerTitle={t("legal.title", locale)} locale={locale}>
   <section class="py-12 md:py-20">
-    <div class="max-w-3xl mx-auto px-4 space-y-8">
+    <div class="page-col space-y-8">
       <div class="bg-surface/50 border border-accent/20 rounded-lg p-6">
         <p class="text-text leading-relaxed">
           {t("legal.frenchNotice", locale)}

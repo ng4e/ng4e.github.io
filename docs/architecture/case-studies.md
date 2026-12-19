@@ -60,8 +60,8 @@ const caseStudies = defineCollection({
 **Drafts.** Only one module reads the collection: `src/lib/case-studies.ts`, which exports
 `getPublishedCaseStudies()` (filters `import.meta.env.DEV || !entry.data.draft`, then sorts
 products first and by `order`), plus the helpers `caseStudyUrl(slug, locale)` and
-`countPublishedProducts()`. Every consumer goes through it: both routes' `getStaticPaths`, the home
-list, both product indexes and the metrics count. No other file calls
+`firstParagraph(text)`. Every consumer goes through it: both routes' `getStaticPaths`, the home
+list and both product indexes. No other file calls
 `getCollection("caseStudies")`. Result: a draft appears under `npm run dev` for the founder and never
 in `npm run build`. Pages that are not built are absent from the sitemap too. The founder's local
 review (`npm run build && npm run preview`) therefore shows exactly what will ship.
@@ -128,8 +128,9 @@ applied in both directions by one `alternatePath(pathname, targetLocale)` helper
 
 `src/pages/products.astro` and `src/pages/en/products.astro` keep their URLs (Umami history). Each
 becomes the list of **published product** case studies from `getPublishedCaseStudies()`. Every
-item is a `Card` with the title, the first paragraph of `problem` and the stack as `Badge`s, and it
-links to the case study. Live links appear only on case-study pages, so there is one
+item is a `CaseStudyEntry`: the title, which links to the case study, the first paragraph of
+`problem` and the first paragraph of `built`. It shows no stack (centred-column layout, 2026-12-19:
+the stack stays on the case-study page; rule C16). Live links appear only on case-study pages, so there is one
 `open-product` place per product. The hard-coded array goes, and so do the French `requirements`/`architecture`
 strings and the keys `productsPage.requirements`, `productsPage.architecture` and
 `productsPage.siteWeb`. All page text comes from `translations.ts`, so the EN page is fully in English.
@@ -137,6 +138,24 @@ When there are no published products, the page shows one sentence (`productsPage
 Prometteurs and Pirien leave the index until their case studies publish. Owner: WEB-IMPL-05.
 
 ## 4. Home outline (FR `/`, EN `/en/`)
+
+> **Updated 2026-12-19 (centred-column layout,
+> `docs/superpowers/specs/2026-12-19-centered-layout-design.md`).** The home is now four blocks in
+> one centred column (`page-col`):
+>
+> 1. **Statement** — FR « Architecture - Planification - Conception - Intégration de Systèmes »,
+>    EN "Architecture - Planning - Design - Systems Integration", on one line from 48rem up, with
+>    the LinkedIn link under it.
+> 2. **Réalisations** (`id="realisations"`) — every published case study as a `CaseStudyEntry`.
+> 3. **Expériences** (`id="experiences"`) — the six missions of the `projects` collection as dated
+>    rows, with a link to `/experiences`.
+> 4. **Idées et Opinions** (`id="blog"`) — the three latest posts as dated rows.
+>
+> `SectorsSection.astro` and `MetricsSection.astro` are deleted, with the `SECTORS` constant,
+> `countPublishedProducts()` and rules C9 and C13. The client logos moved to `/experiences`, which
+> now also holds the content of the former `/expertises` page (that URL redirects). The navbar has
+> three links: Réalisations/Work, Expériences/Experience, Blog. What follows is the outline as
+> first designed (WEB-ARCH-01), kept for its reasoning.
 
 Order, top to bottom:
 
@@ -204,8 +223,8 @@ The invalid SIRET `5333904X01` and the stranger's name go. The Umami paragraph s
 
 ## 7. Checks: `scripts/check-dist.mjs` and Lighthouse (WEB-IMPL-02)
 
-One npm script runs both after the build: `"check": "node scripts/check-dist.mjs && node
-scripts/lighthouse.mjs"`. `deploy.yml` runs `npm run check` after the build and before the deploy job.
+One npm script runs all of them after the build: `"check": "node scripts/check-dist.mjs && node
+scripts/check-layout.mjs && node scripts/lighthouse.mjs"`. `deploy.yml` runs `npm run check` after the build and before the deploy job.
 Both scripts read `scripts/published.json`, an array of published slugs (`[]` at first). The item that
 publishes a case study appends its slug there; nothing ever removes one.
 
@@ -223,10 +242,25 @@ regexes and string search. Every rule names itself and the offending file on fai
 | C6 | For each slug in `published.json`, both `/realisations/<slug>/` and `/en/work/<slug>/` exist | fixed URLs | day one |
 | C7 | Every directory under `dist/realisations/` and `dist/en/work/` is a slug from the §2 list, has its FR/EN twin, and its page's `<link rel="canonical">` matches its path. This also keeps the draft fixture `exemple` out of the build | FR-02, fixed URLs | day one |
 | C8 | No link's text (tags stripped, trimmed, case-insensitive) is only "read more" or "lire la suite" | FR-10 | WEB-IMPL-03 |
-| C9 | `data-product-count` on `/` and `/en/` equals the number of product case-study pages in `dist/` | FR-10 | WEB-IMPL-03 |
 | C10 | Both legal pages contain `EURL`, the SIRET `88235054900029` (after removing whitespace), `RCS Paris`, `Croix Nivert`, `Samuel Ngambeket Molu`, `alareni@gambetech.com` and `GitHub`; neither contains `5333904X01` | FR-10 | WEB-IMPL-05 |
 | C11 | `/experiences` pages contain no "À compléter" and no two missions with identical dates | FR-04 | WEB-IMPL-11 |
-| C13 | On `/` and `/en/`, the text of `[data-metric="products"]` equals `data-product-count`; no `[data-metric]` element reads `0` or is empty | FR-10 | WEB-IMPL-17 |
+| C14 | Every page with a `<main>` lays out in the column: no element carries `max-w-7xl`, `max-w-4xl`, `max-w-3xl` or `max-w-2xl`, and `#navbar`, `<main>` and `<footer>` each contain a `.page-col` | centred layout | 2026-12-19 |
+| C15 | On `/` and `/en/`: the `<h1>` in `<main>` is the statement; ids `realisations`, `experiences`, `blog` are in `<main>` in that order; no `data-metric`, `data-product-count`, `#secteurs` or `#chiffres`; `#experiences` holds the missions and a link to the experiences page; French missions on `/en/` and posts in the other language carry `lang` | centred layout | 2026-12-19 |
+| C16 | On the homes and both product indexes, each `<article data-case-study-entry>` has exactly one link (to its case study), exactly two `<p>` and no list; the homes list exactly the slugs of `published.json` | centred layout | 2026-12-19 |
+| C17 | On `/experiences` pages: ids `expertises`, `references`, `clients` in that order; no `<svg>` in `<main>`; one closed `<details>` per mission and every mission has an `id`; client logos have an `alt`; a LinkedIn link with `data-umami-event-placement="experiences"` | centred layout | 2026-12-19 |
+| C18 | `/expertises/` and `/en/expertises/` are meta-refresh redirects to the experiences pages; no other page links to them; `sitemap-0.xml` does not list them | centred layout | 2026-12-19 |
+
+C9 and C13 read the product count of the home metrics band; they were removed with it on 2026-12-19.
+
+**Layout check** (`scripts/check-layout.mjs`, 2026-12-19): serves `dist/` with `astro preview`
+(the helper shared with Lighthouse, `scripts/preview.mjs`) and measures in headless Chrome what the
+HTML cannot show. Groups: `hero` (on both homes at 1920, 1440, 1024 and 768 px the statement is one
+line, starts under the logo and ends under the FR/EN switch and the content's right edge, within
+2 px), `hero-wrap` (at 390 px it wraps between terms, never inside one), `no-scroll` (no sideways
+scroll at 375 px on every page type), `no-font` (the same with the web font blocked), `anchors`
+(`/#realisations`, `/#blog` and `/experiences/#slashup` land below the fixed navbar), `tap-target`
+(the mission `<summary>` is at least 44 px tall on a phone). It uses `puppeteer-core` and
+`chrome-launcher`, both already installed through Lighthouse and now declared in `devDependencies`.
 
 `/en/products` being fully in English is not machine-checked: WEB-QA-05 reads it.
 
