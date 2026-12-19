@@ -3,7 +3,7 @@ import Layout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import ProjectCard from "../../components/ProjectCard.astro";
 import Button from "../../components/ui/Button.astro";
-import { Download } from "@lucide/astro";
+import { LINKEDIN_URL } from "../../consts";
 import { t, type Locale } from "../../i18n/translations";
 
 const locale = (Astro.currentLocale ?? "en") as Locale;
@@ -11,8 +11,6 @@ const locale = (Astro.currentLocale ?? "en") as Locale;
 const projects = (await getCollection("projects")).sort(
     (a, b) => a.data.key - b.data.key,
 );
-
-const pdfPath = "/assets/MOLU_N_Samuel_CV_FR_v042025.2-2.pdf";
 ---
 
 <Layout title={t("experiencesPage.pageTitle", locale)} description={t("experiencesPage.pageDesc", locale)} headerTitle={t("experiencesPage.headerTitle", locale)} locale={locale}>
@@ -22,10 +20,7 @@ const pdfPath = "/assets/MOLU_N_Samuel_CV_FR_v042025.2-2.pdf";
         <h2 class="text-3xl md:text-4xl font-semibold text-primary mb-2">{t("experiencesPage.header", locale)}</h2>
         <p class="text-base text-text-secondary">{t("experiencesPage.subtitle", locale)}</p>
       </div>
-      <Button variant="ghost" href={pdfPath} class="mt-4 sm:mt-0">
-        <Fragment slot="icon"><Download class="w-5 h-5" /></Fragment>
-        {t("experiencesPage.cv.download", locale)}
-      </Button>
+      <Button variant="ghost" href={LINKEDIN_URL} data-umami-event="contact-linkedin" data-umami-event-placement="experiences" class="mt-4 sm:mt-0">{t("hero.contact", locale)}</Button>
     </div>
   </section>
 
