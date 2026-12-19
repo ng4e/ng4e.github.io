@@ -48,9 +48,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "footer.copyright": "Gambetech \u00A9 2026 All rights reserved.",
 
     // Expertises page (12 keys)
-    "expertises.pageTitle": "Expertises",
-    "expertises.pageDesc":
-      "Architecture et planification - Intégration de systèmes - Conception et développement de logiciels",
     "expertises.header": "15+ années d'expérience",
     "expertises.subtitle":
       "Ouvert au marché. Freelance/CDI. Basé à Aix-en-Provence",
@@ -88,15 +85,15 @@ const translations: Record<Locale, Record<string, string>> = {
     "experiencesPage.pageTitle": "Références",
     "experiencesPage.pageDesc": "15+ années d'expériences",
     "experiencesPage.header": "Références professionnelles",
-    "experiencesPage.subtitle":
-      "15+ années d'expérience dans des secteurs stratégiques",
     "experiencesPage.headerTitle": "Expériences",
+    "experiencesPage.expertises.title": "Expertises",
 
     // Project card (5 keys)
     "projectCard.role": "Rôle :",
     "projectCard.tasks": "Tâches",
     "projectCard.technologies": "Technologies",
     "projectCard.results": "Résultats",
+    "projectCard.details": "Tâches, technologies, résultats",
     "projectCard.duration": "Durée",
 
     // Blog page (2 keys)
@@ -182,9 +179,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "footer.copyright": "Gambetech \u00A9 2026 All rights reserved.",
 
     // Expertises page (12 keys)
-    "expertises.pageTitle": "Expertise",
-    "expertises.pageDesc":
-      "Architecture and planning - Systems integration - Software design and development",
     "expertises.header": "15+ years of experience",
     "expertises.subtitle":
       "Open to the market. Freelance/Permanent. Based in Aix-en-Provence",
@@ -222,15 +216,15 @@ const translations: Record<Locale, Record<string, string>> = {
     "experiencesPage.pageTitle": "References",
     "experiencesPage.pageDesc": "15+ years of experience",
     "experiencesPage.header": "Professional references",
-    "experiencesPage.subtitle":
-      "15+ years of experience in strategic sectors",
     "experiencesPage.headerTitle": "Experience",
+    "experiencesPage.expertises.title": "Expertise",
 
     // Project card (5 keys)
     "projectCard.role": "Role:",
     "projectCard.tasks": "Tasks",
     "projectCard.technologies": "Technologies",
     "projectCard.results": "Results",
+    "projectCard.details": "Tasks, technologies, results",
     "projectCard.duration": "Duration",
 
     // Blog page (2 keys)

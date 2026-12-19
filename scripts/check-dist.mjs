@@ -420,7 +420,7 @@ const rules = [
   },
   {
     id: "C17",
-    enabled: false, // centred-layout plan, Task 4
+    enabled: true, // centred-layout plan, Task 4
     title: "merged experiences page: expertises, references, clients; folded mission detail",
     run() {
       for (const path of EXPERIENCES) {
@@ -453,7 +453,7 @@ const rules = [
   },
   {
     id: "C18",
-    enabled: false, // centred-layout plan, Task 4
+    enabled: true, // centred-layout plan, Task 4
     title: "old Expertises URLs redirect; nothing links to them; not in the sitemap",
     run() {
       for (const [from, to] of Object.entries(OLD_EXPERTISES)) {
