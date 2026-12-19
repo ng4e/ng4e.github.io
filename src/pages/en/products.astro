@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/BaseLayout.astro";
-import CaseStudyCard from "../../components/case-study/CaseStudyCard.astro";
+import CaseStudyEntry from "../../components/case-study/CaseStudyEntry.astro";
 import { getPublishedCaseStudies } from "../../lib/case-studies";
 import { t, type Locale } from "../../i18n/translations";
 
@@ -15,20 +15,18 @@ const products = (await getPublishedCaseStudies()).filter((entry) => entry.data.
   headerTitle={t("productsPage.header", locale)}
   locale={locale}
 >
-  <section class="bg-white py-20 reveal">
-    <div class="max-w-7xl mx-auto px-4">
-      <h2 class="text-3xl md:text-4xl font-semibold text-primary text-center mb-4">{t("productsPage.header", locale)}</h2>
-      <p class="text-base text-text-secondary text-center mb-12 max-w-2xl mx-auto">
-        {t("productsPage.subtitle", locale)}
-      </p>
+  <section class="py-12">
+    <div class="page-col">
+      <h2 class="text-2xl font-semibold text-primary mb-1">{t("productsPage.header", locale)}</h2>
+      <p class="text-base text-text-secondary mb-5">{t("productsPage.subtitle", locale)}</p>
       {products.length > 0 ? (
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ul class="rule-list">
           {products.map((entry) => (
-            <li><CaseStudyCard entry={entry} locale={locale} /></li>
+            <li><CaseStudyEntry entry={entry} locale={locale} /></li>
           ))}
         </ul>
       ) : (
-        <p class="text-center text-text-secondary">{t("productsPage.empty", locale)}</p>
+        <p class="text-text-secondary">{t("productsPage.empty", locale)}</p>
       )}
     </div>
   </section>

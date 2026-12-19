@@ -5,38 +5,29 @@ const translations: Record<Locale, Record<string, string>> = {
     // Site
     "site.title": "Gambetech",
 
-    // Nav (4 keys)
+    // Nav (3 keys)
     "nav.work": "Réalisations",
-    "nav.expertises": "Expertises",
     "nav.experiences": "Expériences",
     "nav.blog": "Idées & Opinions",
 
     // Hero (2 keys)
-    "hero.statement":
-      "Quinze ans de logiciel en banque, assurance, paiement et télécom. GambeTech construit et exploite ses produits, et tient le rôle de CTO pour des fondateurs.",
+    "hero.statement": "Architecture - Planification - Conception - Intégration de Systèmes",
     "hero.contact": "Échanger sur LinkedIn",
 
     // Home case studies (2 keys)
     "home.caseStudies.title": "Réalisations",
     "home.caseStudies.empty": "Les études de cas sont en cours de rédaction.",
 
-    // Sectors (8 keys)
-    "sectors.title": "Secteurs d'intervention",
-    "sectors.subtitle":
-      "Une expertise développée au sein de secteurs exigeants où performance et fiabilité sont essentielles.",
+    // Home experiences (2 keys)
+    "home.experiences.title": "Expériences",
+    "home.experiences.more": "Expertises et missions en détail",
+
+    // Sectors (5 keys)
     "sectors.retail_banking": "Banque de détail",
     "sectors.insurance": "Assurance",
     "sectors.payment": "Monétique",
     "sectors.telecom": "Télécom",
     "sectors.energy": "Énergie",
-    "sectors.logos.title": "Clients et partenaires",
-
-    // Metrics (5 keys)
-    "metrics.title": "Expériences",
-    "metrics.years": "Années d'expertise cumulée",
-    "metrics.sectors": "Secteurs stratégiques",
-    "metrics.founded": "Année de création",
-    "metrics.products": "Produits",
 
     // Blog preview (4 keys)
     "blog.title": "Idées et Opinions",
@@ -45,10 +36,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "blog.emptyState": "Aucun article pour le moment. Revenez bientôt !",
     "blog.viewAll": "Voir tous les articles",
 
-    // Footer (10 keys)
+    // Footer (9 keys)
     "footer.tagline": "Éditeur de logiciels de niche",
     "footer.col1.title": "Gambetech",
-    "footer.col1.expertises": "Expertises",
     "footer.col1.experiences": "Expériences",
     "footer.col2.title": "Initiative",
     "footer.col2.products": "Produits",
@@ -58,9 +48,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "footer.copyright": "Gambetech \u00A9 2026 All rights reserved.",
 
     // Expertises page (12 keys)
-    "expertises.pageTitle": "Expertises",
-    "expertises.pageDesc":
-      "Architecture et planification - Intégration de systèmes - Conception et développement de logiciels",
     "expertises.header": "15+ années d'expérience",
     "expertises.subtitle":
       "Ouvert au marché. Freelance/CDI. Basé à Aix-en-Provence",
@@ -98,16 +85,15 @@ const translations: Record<Locale, Record<string, string>> = {
     "experiencesPage.pageTitle": "Références",
     "experiencesPage.pageDesc": "15+ années d'expériences",
     "experiencesPage.header": "Références professionnelles",
-    "experiencesPage.subtitle":
-      "15+ années d'expérience dans des secteurs stratégiques",
     "experiencesPage.headerTitle": "Expériences",
+    "experiencesPage.expertises.title": "Expertises",
 
     // Project card (5 keys)
     "projectCard.role": "Rôle :",
     "projectCard.tasks": "Tâches",
     "projectCard.technologies": "Technologies",
     "projectCard.results": "Résultats",
-    "projectCard.duration": "Durée",
+    "projectCard.details": "Tâches, technologies, résultats",
 
     // Blog page (2 keys)
     "blogPage.pageTitle": "Idées et Opinions",
@@ -149,38 +135,29 @@ const translations: Record<Locale, Record<string, string>> = {
     // Site
     "site.title": "Gambetech",
 
-    // Nav (4 keys)
+    // Nav (3 keys)
     "nav.work": "Work",
-    "nav.expertises": "Expertise",
     "nav.experiences": "Experience",
     "nav.blog": "Ideas & Opinions",
 
     // Hero (2 keys)
-    "hero.statement":
-      "Fifteen years of software in banking, insurance, payments and telecom. GambeTech builds and runs its own products, and acts as CTO for founders.",
+    "hero.statement": "Architecture - Planning - Design - Systems Integration",
     "hero.contact": "Get in touch on LinkedIn",
 
     // Home case studies (2 keys)
     "home.caseStudies.title": "Work",
     "home.caseStudies.empty": "Case studies are being written.",
 
-    // Sectors (8 keys)
-    "sectors.title": "Areas of expertise",
-    "sectors.subtitle":
-      "Expertise developed in demanding sectors where performance and reliability are essential.",
+    // Home experiences (2 keys)
+    "home.experiences.title": "Experience",
+    "home.experiences.more": "Expertise and missions in detail",
+
+    // Sectors (5 keys)
     "sectors.retail_banking": "Retail Banking",
     "sectors.insurance": "Insurance",
     "sectors.payment": "Payment Systems",
     "sectors.telecom": "Telecom",
     "sectors.energy": "Energy",
-    "sectors.logos.title": "Clients and partners",
-
-    // Metrics (5 keys)
-    "metrics.title": "Experience",
-    "metrics.years": "Years of cumulative expertise",
-    "metrics.sectors": "Strategic sectors",
-    "metrics.founded": "Year founded",
-    "metrics.products": "Products",
 
     // Blog preview (4 keys)
     "blog.title": "Ideas and Opinions",
@@ -189,10 +166,9 @@ const translations: Record<Locale, Record<string, string>> = {
     "blog.emptyState": "No articles yet. Come back soon!",
     "blog.viewAll": "View all articles",
 
-    // Footer (10 keys)
+    // Footer (9 keys)
     "footer.tagline": "Niche software publisher",
     "footer.col1.title": "Gambetech",
-    "footer.col1.expertises": "Expertise",
     "footer.col1.experiences": "Experience",
     "footer.col2.title": "Initiative",
     "footer.col2.products": "Products",
@@ -202,9 +178,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "footer.copyright": "Gambetech \u00A9 2026 All rights reserved.",
 
     // Expertises page (12 keys)
-    "expertises.pageTitle": "Expertise",
-    "expertises.pageDesc":
-      "Architecture and planning - Systems integration - Software design and development",
     "expertises.header": "15+ years of experience",
     "expertises.subtitle":
       "Open to the market. Freelance/Permanent. Based in Aix-en-Provence",
@@ -242,16 +215,15 @@ const translations: Record<Locale, Record<string, string>> = {
     "experiencesPage.pageTitle": "References",
     "experiencesPage.pageDesc": "15+ years of experience",
     "experiencesPage.header": "Professional references",
-    "experiencesPage.subtitle":
-      "15+ years of experience in strategic sectors",
     "experiencesPage.headerTitle": "Experience",
+    "experiencesPage.expertises.title": "Expertise",
 
     // Project card (5 keys)
     "projectCard.role": "Role:",
     "projectCard.tasks": "Tasks",
     "projectCard.technologies": "Technologies",
     "projectCard.results": "Results",
-    "projectCard.duration": "Duration",
+    "projectCard.details": "Tasks, technologies, results",
 
     // Blog page (2 keys)
     "blogPage.pageTitle": "Ideas and Opinions",

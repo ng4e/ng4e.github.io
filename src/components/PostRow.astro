@@ -1,0 +1,29 @@
+---
+// A blog post as a dated row: date and language on the left, title and description on the right.
+// Used by the home block and the blog index. A post written in the other language says so on its
+// body, for screen readers.
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+import type { Locale } from "../i18n/translations";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  locale: Locale;
+  /** Heading level of the title: h3 under a section heading (default), h2 directly under the page title. */
+  as?: "h2" | "h3";
+}
+
+const { post, locale, as: Heading = "h3" } = Astro.props;
+const prefix = locale === "en" ? "/en" : "";
+const lang = post.data.lang ?? "en";
+---
+
+<div class="dated-row" data-post data-lang={lang}>
+  <p class="text-sm text-text-secondary sm:pt-0.5"><FormattedDate date={post.data.pubDate} locale={locale} /> · {lang.toUpperCase()}</p>
+  <div data-post-body lang={lang !== locale ? lang : undefined}>
+    <Heading class="text-lg font-semibold text-primary mb-1">
+      <a href={`${prefix}/blog/${post.id}/`} class="hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded">{post.data.title}</a>
+    </Heading>
+    <p class="text-base text-text-secondary">{post.data.description}</p>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+---
+// One mission of the `projects` collection as a dated row: the dates on the left, the company,
+// client and mission on the right. The collection is French only, so the row says so on EN pages.
+//
+// `detail` (the Expériences page) adds the context, the role and, folded under a native <details>,
+// the tasks, technologies and results. It also makes the row an anchor target (#<project id>).
+import type { CollectionEntry } from "astro:content";
+import { t, type Locale } from "../i18n/translations";
+
+interface Props {
+  project: CollectionEntry<"projects">["data"];
+  locale: Locale;
+  detail?: boolean;
+}
+
+const { project, locale, detail = false } = Astro.props;
+// The mission text is French; the labels around it are in the page's language.
+const missionLang = locale !== "fr" ? "fr" : undefined;
+const labelLang = locale !== "fr" ? locale : undefined;
+const lists = [
+  { heading: t("projectCard.tasks", locale), items: project.tasks },
+  { heading: t("projectCard.technologies", locale), items: project.technologies },
+  { heading: t("projectCard.results", locale), items: project.results },
+];
+---
+
+<div
+  class:list={["dated-row", detail && "scroll-mt-20"]}
+  id={detail ? project.id : undefined}
+  data-mission={project.id}
+  lang={missionLang}
+>
+  <p class="text-sm text-text-secondary sm:pt-0.5">{project.duration.trim()}</p>
+  {detail ? (
+    <div>
+      <h3 class="font-semibold text-primary">{project.company} <span class="font-medium text-accent">· {project.client}</span></h3>
+      <p class="text-base text-text mt-1">{project.mission}</p>
+      <p class="text-base text-text-secondary mt-2">{project.context}</p>
+      <p class="text-base mt-2">
+        <span class="font-semibold text-primary" lang={labelLang}>{t("projectCard.role", locale)}</span>
+        <span class="text-text-secondary"> {project.role}</span>
+      </p>
+      <details class="mt-1">
+        <summary lang={labelLang} class="min-h-11 py-2.5 cursor-pointer font-medium text-accent rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">{t("projectCard.details", locale)}</summary>
+        {lists.map(({ heading, items }) => (
+          <Fragment>
+            <h4 lang={labelLang} class="text-sm font-semibold text-primary mt-3 mb-1">{heading}</h4>
+            <ul class="list-disc pl-5 text-sm text-text-secondary space-y-1">
+              {items.map((item) => <li>{item}</li>)}
+            </ul>
+          </Fragment>
+        ))}
+      </details>
+    </div>
+  ) : (
+    <div>
+      <p class="font-semibold text-primary">{project.company} <span class="font-medium text-accent">· {project.client}</span></p>
+      <p class="text-base text-text-secondary">{project.mission}</p>
+    </div>
+  )}
+</div>

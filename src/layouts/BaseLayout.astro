@@ -39,7 +39,7 @@ const locale = Astro.props.locale ?? (Astro.currentLocale as Locale) ?? "fr";
         </header>
         {headerTitle && (
             <header class="bg-primary pt-24 pb-12">
-                <div class="max-w-7xl mx-auto px-4 text-center">
+                <div class="page-col">
                     <h1 class="text-white text-4xl font-semibold">{headerTitle}</h1>
                     {headerSubtitle && (
                         <p class="text-white/80 text-lg mt-2">{headerSubtitle}</p>

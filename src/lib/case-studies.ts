@@ -23,8 +23,3 @@ export function firstParagraph(text: string): string {
 export function caseStudyUrl(slug: string, locale: Locale): string {
   return locale === "en" ? `/en/work/${slug}/` : `/realisations/${slug}/`;
 }
-
-export async function countPublishedProducts(): Promise<number> {
-  const entries = await getPublishedCaseStudies();
-  return entries.filter((entry) => entry.data.kind === "product").length;
-}

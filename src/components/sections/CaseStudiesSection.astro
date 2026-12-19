@@ -1,5 +1,5 @@
 ---
-import CaseStudyCard from "../case-study/CaseStudyCard.astro";
+import CaseStudyEntry from "../case-study/CaseStudyEntry.astro";
 import { getPublishedCaseStudies } from "../../lib/case-studies";
 import { t, type Locale } from "../../i18n/translations";
 
@@ -12,17 +12,17 @@ const { locale = "fr" } = Astro.props;
 const caseStudies = await getPublishedCaseStudies();
 ---
 
-<section id="realisations" class="bg-white py-20 scroll-mt-20 reveal">
-  <div class="max-w-7xl mx-auto px-4">
-    <h2 class="text-3xl md:text-4xl font-semibold text-primary text-center mb-12">{t("home.caseStudies.title", locale)}</h2>
+<section id="realisations" class="pt-12 scroll-mt-20 reveal">
+  <div class="page-col">
+    <h2 class="text-2xl font-semibold text-primary mb-5">{t("home.caseStudies.title", locale)}</h2>
     {caseStudies.length > 0 ? (
-      <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <ul class="rule-list">
         {caseStudies.map((entry) => (
-          <li><CaseStudyCard entry={entry} locale={locale} /></li>
+          <li><CaseStudyEntry entry={entry} locale={locale} /></li>
         ))}
       </ul>
     ) : (
-      <p class="text-center text-text-secondary">{t("home.caseStudies.empty", locale)}</p>
+      <p class="text-text-secondary">{t("home.caseStudies.empty", locale)}</p>
     )}
   </div>
 </section>

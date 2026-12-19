@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "node scripts/check-dist.mjs && node scripts/lighthouse.mjs"
+    "check": "node scripts/check-dist.mjs && node scripts/check-layout.mjs && node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
@@ -29,6 +29,8 @@
     "typescript": "^5.8.2"
   },
   "devDependencies": {
-    "lighthouse": "^12.8.2"
+    "chrome-launcher": "^1.2.2",
+    "lighthouse": "^12.8.2",
+    "puppeteer-core": "^24.43.1"
   }
 }
