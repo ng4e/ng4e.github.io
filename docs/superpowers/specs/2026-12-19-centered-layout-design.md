@@ -127,8 +127,9 @@ detail.
 2. **Réalisations** (`id="realisations"`). Heading `Réalisations`. One entry per published case
    study, in today's order (`getPublishedCaseStudies()`):
    - title, linking to the case-study page;
-   - first paragraph of `problem` (secondary text colour);
-   - first paragraph of `built`.
+   - the case study's `summary` (« En bref »), whole. *Changed on 20 Dec 2026 by the founder: the entry
+     first showed the first paragraph of `problem` and of `built`; each case study now carries a short
+     introduction of its own and no list cuts the other sections.*
    - No stack, no card, no grid. Empty state text unchanged.
 3. **Expériences.** Heading `Expériences`. The six `projects` entries sorted by `key`, each as a
    dated row: `duration`, then `company · client`, then `mission`. Under the list, a link to the

@@ -1,4 +1,5 @@
 # FR: the founder's text (WEB-FT-03). EN: agent draft, awaiting the v1 → develop review.
+# `summary` (« En bref », FR and EN): agent draft of 20 Dec 2026 from the text below, no added claim; awaiting the founder's review.
 slug: annuaire-lingerie-africa
 kind: product
 order: 1
@@ -6,6 +7,8 @@ draft: false
 liveUrl: https://lingerieafrica.pro
 fr:
   title: Annuaire Lingerie Africa
+  summary: >-
+    Un annuaire professionnel bilingue pour LINGERIE AFRICA, qui organise un salon panafricain de la lingerie. Il remplace un Google Form et un tableur, et il est en service sur invitation depuis le 18 août 2026. Nous l'avons co-construit avec le salon.
   problem: |
     LINGERIE AFRICA organise un salon panafricain de la lingerie. Sa prochaine édition, SILA 2027, se tient à Abidjan le 6 février 2027.
 
@@ -41,6 +44,8 @@ fr:
     Le produit n'utilise pas encore d'IA. Les revues, les décisions sont restées humaines.
 en:
   title: Annuaire Lingerie Africa
+  summary: >-
+    A bilingual professional directory for LINGERIE AFRICA, which runs a pan-African lingerie trade show. It replaces a Google Form and a spreadsheet, and has been in service by invitation since 18 August 2026. We co-built it with the show.
   problem: |
     LINGERIE AFRICA runs a pan-African lingerie trade show. Its next edition, SILA 2027, takes place in Abidjan on 6 February 2027.
 

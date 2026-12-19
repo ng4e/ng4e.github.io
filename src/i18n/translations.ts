@@ -113,6 +113,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "legal.frenchNotice": "",
 
     // Case study page (10 keys)
+    "caseStudy.summary": "En bref",
     "caseStudy.problem": "Le problème",
     "caseStudy.built": "Ce qui a été construit",
     "caseStudy.production": "Ce qui tourne en production",
@@ -243,6 +244,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "legal.frenchNotice": "Detailed legal information for this website is available in French.",
 
     // Case study page (10 keys)
+    "caseStudy.summary": "In short",
     "caseStudy.problem": "The problem",
     "caseStudy.built": "What was built",
     "caseStudy.production": "What runs in production",

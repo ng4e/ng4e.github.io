@@ -393,9 +393,28 @@ const rules = [
   },
   {
     id: "C16",
-    enabled: true, // centred-layout plan, Task 3
-    title: "réalisations entries are a title and two paragraphs, no technologies",
+    enabled: true, // centred-layout plan, Task 3; one summary per entry since 20 Dec 2026
+    title: "réalisations entries are a title and the case study's summary, no technologies",
     run() {
+      // The summary as the case-study page prints it: one paragraph, the first section of the article.
+      const seen = new Map();
+      const summaryOf = (url) => {
+        if (!seen.has(url)) seen.set(url, readSummary(url));
+        return seen.get(url);
+      };
+      const readSummary = (url) => {
+        const page = byPath.get(url);
+        if (!page) return null;
+        const main = mainOf(page.html);
+        const section = element(main, "section", (a) => a.has("data-case-study-summary"));
+        if (!section) { fail("C16", page.file, "no <section data-case-study-summary>"); return null; }
+        const first = element(main, "section");
+        if (!first?.attrs.has("data-case-study-summary"))
+          fail("C16", page.file, "the summary is not the first section of the case study");
+        const ps = [...section.inner.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => text(m[1]));
+        if (ps.length !== 1 || !ps[0]) { fail("C16", page.file, `summary has ${ps.length} <p>, expected 1`); return null; }
+        return ps[0];
+      };
       for (const path of [...HOMES, ...PRODUCT_INDEXES]) {
         const p = byPath.get(path);
         if (!p) { fail("C16", path, "page missing"); continue; }
@@ -411,8 +430,11 @@ const rules = [
           const url = en ? `/en/work/${slug}/` : `/realisations/${slug}/`;
           if (as.length !== 1 || as[0].attrs.get("href") !== url)
             fail("C16", p.file, `${slug}: links [${as.map((l) => l.attrs.get("href")).join(", ")}], expected only ${url}`);
-          const ps = count(e.inner, /<p[\s>]/gi);
-          if (ps !== 2) fail("C16", p.file, `${slug}: ${ps} <p>, expected 2`);
+          const ps = [...e.inner.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => text(m[1]));
+          if (ps.length !== 1) fail("C16", p.file, `${slug}: ${ps.length} <p>, expected 1 (the summary)`);
+          const summary = summaryOf(url);
+          if (summary !== null && ps[0] !== summary)
+            fail("C16", p.file, `${slug}: the entry does not print the summary of ${url}`);
           if (/<(?:ul|ol|li)[\s>]/i.test(e.inner)) fail("C16", p.file, `${slug}: contains a list`);
         }
       }

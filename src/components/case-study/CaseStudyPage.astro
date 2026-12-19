@@ -32,14 +32,19 @@ const closingSections = [
   { heading: t("caseStudy.ai", locale), text: content.ai },
 ];
 
-const firstParagraph = paragraphs(content.problem)[0] ?? content.title;
-const description =
-  firstParagraph.length > 155 ? `${firstParagraph.slice(0, 154).trimEnd()}…` : firstParagraph;
+// The summary is also the page's meta description, cut at 155 characters for search results.
+const summary = content.summary.replace(/\s+/g, " ");
+const description = summary.length > 155 ? `${summary.slice(0, 154).trimEnd()}…` : summary;
 ---
 
 <Layout title={`${content.title} | GambeTech`} description={description} headerTitle={content.title} locale={locale}>
   <article class="py-12" data-case-study={data.slug} data-kind={data.kind}>
     <div class="page-col space-y-10">
+      <section data-case-study-summary>
+        <h2 class="text-2xl font-semibold text-primary mb-4">{t("caseStudy.summary", locale)}</h2>
+        <p class="text-lg text-text leading-relaxed">{summary}</p>
+      </section>
+
       {sections.map(({ heading, text }) => (
         <section>
           <h2 class="text-2xl font-semibold text-primary mb-4">{heading}</h2>

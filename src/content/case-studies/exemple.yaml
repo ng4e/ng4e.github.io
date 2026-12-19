@@ -7,6 +7,8 @@ draft: true
 liveUrl: https://example.com/
 fr:
   title: Exemple de réalisation
+  summary: >-
+    Texte d'exemple : l'introduction courte, affichée telle quelle dans les listes et en tête de la page.
   problem: |
     Texte d'exemple : le problème, pour qui, et pourquoi les solutions existantes ne suffisaient pas.
 
@@ -22,6 +24,8 @@ fr:
     Texte d'exemple : où l'IA a servi, et où elle n'a pas servi.
 en:
   title: Example case study
+  summary: >-
+    Placeholder text: the short introduction, shown as it is in the lists and at the top of the page.
   problem: |
     Placeholder text: the problem, for whom, and why existing solutions fell short.
 

@@ -70,7 +70,7 @@ It uses `motion/react` with `LazyMotion + domAnimation` for bundle size and resp
 Every page lays out in one column, `page-col` (a Tailwind `@utility` in `src/styles/global.css`: `max-width: 58rem`, centred, `1.25rem` side padding). The navbar row, the home hero, the sub-page header strip, the main content and the footer all use it, so the logo, the hero line, the content and the FR/EN switch share a left and a right edge. Do not give a page its own `max-w-*`: rule C14 fails the build.
 
 - Lists are plain: `rule-list` (hairline above and under each item) and `dated-row` (date on the left from 40rem up). No cards, grids, badge clouds or counters.
-- Row components: `case-study/CaseStudyEntry.astro` (title, first paragraph of the problem, first paragraph of what was built), `MissionRow.astro` (a mission of the `projects` collection; `detail` adds context, role and a folded `<details>`), `PostRow.astro` (a blog post).
+- Row components: `case-study/CaseStudyEntry.astro` (title, then the case study's `summary`, « En bref », whole), `MissionRow.astro` (a mission of the `projects` collection; `detail` adds context, role and a folded `<details>`), `PostRow.astro` (a blog post).
 - The home hero line is one line from 48rem up and spans the column exactly: its font size is a per-language `cqw` factor in `HeroSection.astro`. If `hero.statement` changes, re-measure the factor; `scripts/check-layout.mjs` fails until the line ends on the column's edge again.
 - Design and mockup: `docs/superpowers/specs/2026-12-19-centered-layout-design.md`.
 

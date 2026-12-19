@@ -28,8 +28,9 @@ Schema, added to `src/content.config.ts` next to `blog` and `projects`:
 const text = z.string().trim().min(1);
 const list = z.array(text).min(1);
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const summary = text.refine(/* one paragraph: no blank line */);
 const lang = z.object({
-  title: text, problem: text, built: text, production: text,
+  title: text, summary, problem: text, built: text, production: text,
   stack: list, role: text, ai: text,
 }).strict();
 
@@ -59,8 +60,7 @@ const caseStudies = defineCollection({
 
 **Drafts.** Only one module reads the collection: `src/lib/case-studies.ts`, which exports
 `getPublishedCaseStudies()` (filters `import.meta.env.DEV || !entry.data.draft`, then sorts
-products first and by `order`), plus the helpers `caseStudyUrl(slug, locale)` and
-`firstParagraph(text)`. Every consumer goes through it: both routes' `getStaticPaths`, the home
+products first and by `order`), plus the helper `caseStudyUrl(slug, locale)`. Every consumer goes through it: both routes' `getStaticPaths`, the home
 list and both product indexes. No other file calls
 `getCollection("caseStudies")`. Result: a draft appears under `npm run dev` for the founder and never
 in `npm run build`. Pages that are not built are absent from the sitemap too. The founder's local
@@ -78,6 +78,8 @@ draft: false
 liveUrl: https://lingerieafrica.pro
 fr:
   title: Annuaire Lingerie Africa
+  summary: >-
+    …   # « En bref »: one paragraph, shown as it is in the lists and at the top of the page
   problem: |
     …
   built: |
@@ -102,9 +104,9 @@ en:
 
 Both files are thin: `getStaticPaths` from `getPublishedCaseStudies()`, then they render one shared
 component, `src/components/case-study/CaseStudyPage.astro` (BaseLayout with `headerTitle` = title).
-Section order on the page: problem · what was built · what runs in production · stack (Badges) · role ·
+Section order on the page: summary (« En bref » / "In short") · problem · what was built · what runs in production · stack (Badges) · role ·
 how AI was used · then the live link (product) or client and results (mission) · the LinkedIn
-contact link. The meta description is the first paragraph of `problem`, cut at 155 characters.
+contact link. The meta description is the `summary`, cut at 155 characters.
 Internal links are always written with the trailing slash, matching the build's directory format.
 
 **Slugs** (PRD §7): `annuaire-lingerie-africa`, `pronocdm`, `sportifs-prometteurs`,
@@ -128,8 +130,10 @@ applied in both directions by one `alternatePath(pathname, targetLocale)` helper
 
 `src/pages/products.astro` and `src/pages/en/products.astro` keep their URLs (Umami history). Each
 becomes the list of **published product** case studies from `getPublishedCaseStudies()`. Every
-item is a `CaseStudyEntry`: the title, which links to the case study, the first paragraph of
-`problem` and the first paragraph of `built`. It shows no stack (centred-column layout, 2026-12-19:
+item is a `CaseStudyEntry`: the title, which links to the case study, and the case study's
+`summary`, whole (founder's ruling of 20 Dec 2026: every case study opens with a short
+introduction, « En bref », and no list cuts a paragraph out of the other sections any more).
+It shows no stack (centred-column layout, 2026-12-19:
 the stack stays on the case-study page; rule C16). Live links appear only on case-study pages, so there is one
 `open-product` place per product. The hard-coded array goes, and so do the French `requirements`/`architecture`
 strings and the keys `productsPage.requirements`, `productsPage.architecture` and
@@ -246,7 +250,7 @@ regexes and string search. Every rule names itself and the offending file on fai
 | C11 | `/experiences` pages contain no "À compléter" and no two missions with identical dates | FR-04 | WEB-IMPL-11 |
 | C14 | Every page with a `<main>` lays out in the column: no element carries `max-w-7xl`, `max-w-4xl`, `max-w-3xl` or `max-w-2xl`, and `#navbar`, `<main>` and `<footer>` each contain a `.page-col` | centred layout | 2026-12-19 |
 | C15 | On `/` and `/en/`: the `<h1>` in `<main>` is the statement; ids `realisations`, `experiences`, `blog` are in `<main>` in that order; no `data-metric`, `data-product-count`, `#secteurs` or `#chiffres`; `#experiences` holds the missions and a link to the experiences page; French missions on `/en/` and posts in the other language carry `lang` | centred layout | 2026-12-19 |
-| C16 | On the homes and both product indexes, each `<article data-case-study-entry>` has exactly one link (to its case study), exactly two `<p>` and no list; the homes list exactly the slugs of `published.json` | centred layout | 2026-12-19 |
+| C16 | On the homes and both product indexes, each `<article data-case-study-entry>` has exactly one link (to its case study), exactly one `<p>` and no list; that paragraph is the text of `<section data-case-study-summary>`, the first section of the case-study page; the homes list exactly the slugs of `published.json` | centred layout | 2026-12-19, summary 2026-12-20 |
 | C17 | On `/experiences` pages: ids `expertises`, `references`, `clients` in that order; no `<svg>` in `<main>`; one closed `<details>` per mission and every mission has an `id`; client logos have an `alt`; a LinkedIn link with `data-umami-event-placement="experiences"` | centred layout | 2026-12-19 |
 | C18 | `/expertises/` and `/en/expertises/` are meta-refresh redirects to the experiences pages; no other page links to them; `sitemap-0.xml` does not list them | centred layout | 2026-12-19 |
 
@@ -282,6 +286,9 @@ Note the time spent at the end: if it is over 3 h, the template is cut before th
 
 ## Titre
 Le nom tel qu'il doit apparaître en tête de page — 2 à 6 mots.
+
+## En bref
+Le produit en un paragraphe : ce que c'est, pour qui, où il en est. C'est le texte affiché sous le titre dans les listes de l'accueil et de la page Réalisations, et en tête de la page — 25 à 50 mots, un seul paragraphe.
 
 ## Le problème
 Qui avait quel problème, et pourquoi les solutions existantes ne suffisaient pas — 60 à 120 mots.

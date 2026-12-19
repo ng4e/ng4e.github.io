@@ -1,4 +1,5 @@
 # FR: the founder's text (WEB-FT-06). EN: agent draft, awaiting the founder's review.
+# `summary` (« En bref », FR and EN): agent draft of 20 Dec 2026 from the text below, no added claim; awaiting the founder's review.
 slug: sportifs-prometteurs
 kind: product
 order: 2
@@ -6,6 +7,8 @@ draft: false
 liveUrl: https://getsp.sportifs-prometteurs.org
 fr:
   title: Sportifs Prometteurs
+  summary: >-
+    getsp aide le staff de l'association Sportifs Prometteurs à choisir les tournois ITF où inscrire ses jeunes joueurs de tennis. L'application compare le niveau d'un joueur à celui des inscrits et rend un verdict en couleur. Elle est en ligne depuis 2024.
   problem: |
     Sportifs Prometteurs est une association loi 1901 créée en 2023 à Aix-en-Provence. Elle accompagne de jeunes sportifs, en tennis notamment, qui ont un projet sportif et familial fort et veulent devenir professionnels. Elle les conseille et finance une partie de leurs entraînements et de leurs déplacements.
 
@@ -53,6 +56,8 @@ fr:
     Le produit n'utilise pas d'IA : l'analyse et le verdict sont des règles écrites dans le code. Les décisions sont restées humaines.
 en:
   title: Sportifs Prometteurs
+  summary: >-
+    getsp helps the staff of the Sportifs Prometteurs association choose the ITF tournaments to enter its young tennis players in. The application compares a player's level with the entry list and returns a colour-coded verdict. It has been online since 2024.
   problem: |
     Sportifs Prometteurs is an association under the French 1901 law, created in 2023 in Aix-en-Provence. It supports young athletes, in tennis in particular, who have a strong sporting and family project and want to turn professional. It advises them and funds part of their training and travel.
 
