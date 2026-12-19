@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maquette — option A, v3</title>
+<title>Maquette — option A, v4</title>
 <style>
   :root {
     --primary: #1B2A4A;
@@ -31,10 +31,13 @@
   /* Site nav */
   .nav { background: var(--primary); color: #fff; }
   .nav .col { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding-top: 1rem; padding-bottom: 1rem; }
-  .brand { font-size: 1.25rem; font-weight: 600; text-decoration: none; margin-right: auto; }
+  .brand { font-size: 1.25rem; font-weight: 600; text-decoration: none; margin-right: .75rem; }
   .nav a.link { text-decoration: none; font-size: .9375rem; color: rgba(255,255,255,.8); }
   .nav a.link:hover { color: #fff; }
-  .lang { font-size: .8125rem; color: rgba(255,255,255,.7); }
+  .lang { margin-left: auto; font-size: .8125rem; color: rgba(255,255,255,.7); white-space: nowrap; }
+  .burger { display: none; font-size: 1.25rem; line-height: 1; }
+  /* Phones: the links live in the existing hamburger menu, FR/EN stays visible. */
+  @media (max-width: 47.99rem) { .nav a.link { display: none; } .burger { display: inline; } }
   .lang b { color: #fff; }
 
   /* Hero */
@@ -98,7 +101,7 @@
 <body>
 
 <div class="chrome">
-  <strong>Maquette · option A · v3</strong>
+  <strong>Maquette · option A · v4</strong>
   <button type="button" data-view="home" aria-pressed="true">Accueil</button>
   <button type="button" data-view="exp" aria-pressed="false">Expériences (pages fusionnées)</button>
   <span>Cette barre ne fait pas partie du site</span>
@@ -113,6 +116,7 @@
       <a class="link" href="#">Expériences</a>
       <a class="link" href="#">Idées &amp; Opinions</a>
       <span class="lang"><b>FR</b> / EN</span>
+      <span class="burger" aria-hidden="true">☰</span>
     </div>
   </header>
 
@@ -176,6 +180,7 @@
       <a class="link" href="#" style="color:#fff">Expériences</a>
       <a class="link" href="#">Idées &amp; Opinions</a>
       <span class="lang"><b>FR</b> / EN</span>
+      <span class="burger" aria-hidden="true">☰</span>
     </div>
   </header>
   <div class="strip"><div class="col"><h1>Expériences</h1></div></div>

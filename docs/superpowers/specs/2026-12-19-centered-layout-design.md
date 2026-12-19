@@ -93,6 +93,9 @@ detail.
 ### Navbar and footer
 
 - Nav has three links: `Réalisations`, `Expériences`, `Idées & Opinions`, plus the FR/EN switch.
+- Desktop order, left to right: logo, then the three links directly after it on the left, then
+  the FR/EN switch alone on the column's right edge. The founder asked for the links on the left
+  so the switch always fits. Phones keep the existing hamburger menu.
   - Réalisations and Idées & Opinions keep today's behaviour (anchor on the home, page elsewhere).
   - Expériences always goes to the merged page (`/experiences`, `/en/experiences`). **[call]**
 - `MobileMenu.tsx` takes its links as props from `Navbar.astro`, so it follows.
