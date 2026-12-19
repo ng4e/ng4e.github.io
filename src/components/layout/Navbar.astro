@@ -110,11 +110,14 @@ const enUrl = alternatePath(pathname, "en");
         // On sub-pages (no hero), navbar is always scrolled via server class
         if (!hero) return;
 
-        // Simple scroll listener — toggle dark navbar once scrolled past hero
+        // Transparent at the top of the home; solid as soon as the hero's first content (its line)
+        // reaches the navbar, so neither the line nor the button ever shows behind the logo and the
+        // links (scripts/check-layout.mjs, group "nav-solid").
+        const first = hero.querySelector('h1') || hero;
         const update = () => {
-            const threshold = hero.offsetHeight - 64;
-            nav.classList.toggle('scrolled', window.scrollY > threshold);
+            nav.classList.toggle('scrolled', first.getBoundingClientRect().top < nav.offsetHeight);
         };
+        window.addEventListener('resize', update, { passive: true });
         window.addEventListener('scroll', update, { passive: true });
         update();
 
