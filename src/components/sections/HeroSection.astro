@@ -10,8 +10,9 @@ interface Props {
 const { locale = "fr" } = Astro.props;
 const terms = t("hero.statement", locale).split(" - ");
 // The font size that makes the line span the column's content box, per language. Measured in
-// Inter 600: the French line is 32.248em wide, the English 26.152em. If the copy changes, these
-// change with it: scripts/check-layout.mjs fails until the line ends on the column's edge again.
+// Inter 600: the French line is 32.248em wide, the English 26.152em. This is what the page paints
+// first and all it has without JavaScript; the script below then measures the line as drawn and
+// sets the exact factor, so a fallback font or new copy still ends on the column's edge.
 const HERO_FIT = { fr: "3.1cqw", en: "3.82cqw" } as const;
 ---
 
@@ -32,8 +33,30 @@ const HERO_FIT = { fr: "3.1cqw", en: "3.82cqw" } as const;
   <div id="nav-sentinel" class="absolute bottom-0 h-0" aria-hidden="true"></div>
 </section>
 
+<script is:inline>
+  // Fit the hero line to the column whatever font draws it. The line's width in em is its drawn
+  // width over its font size; the size that makes it as wide as the container is 100 / that, in
+  // cqw. Only from 48rem up, where the line is one nowrap line (below, it wraps and is not fitted).
+  (() => {
+    const h1 = document.querySelector("#hero h1");
+    if (!h1) return;
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const fit = () => {
+      if (!wide.matches) return;
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      const width = range.getBoundingClientRect().width;
+      const size = parseFloat(getComputedStyle(h1).fontSize);
+      if (width > 0 && size > 0) h1.style.setProperty("--hero-fit", `${((100 * size) / width).toFixed(4)}cqw`);
+    };
+    fit();
+    wide.addEventListener("change", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+</script>
+
 <style>
-  /* A fallback font can be wider than Inter: never let the line scroll the page sideways. */
+  /* Without JavaScript a fallback font can be wider than Inter: never let the line scroll the page sideways. */
   #hero {
     overflow-x: clip;
   }

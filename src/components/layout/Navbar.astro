@@ -82,8 +82,21 @@ const enUrl = alternatePath(pathname, "en");
         }
     }
 
-    /* Scrolled state: solid background. Logo and hover stay white: accent on primary is 2.5:1 */
-    :global(#navbar.scrolled) { background-color: rgba(27, 42, 74, 0.95); backdrop-filter: blur(4px); }
+    /* Scrolled state: solid background. Logo and hover stay white: accent on primary is 2.5:1.
+       The background and its blur sit on a pseudo-element, not on the nav itself: backdrop-filter
+       on the nav would make it the containing block of the phone menu's fixed overlay, which then
+       opens 64px tall instead of full screen (scripts/check-layout.mjs, group "menu"). */
+    :global(#navbar::before) {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        transition: background-color 300ms;
+    }
+    :global(#navbar.scrolled::before) { background-color: rgba(27, 42, 74, 0.95); backdrop-filter: blur(4px); }
+    @media (prefers-reduced-motion: reduce) {
+        :global(#navbar::before) { transition: none; }
+    }
 </style>
 
 <script is:inline>
