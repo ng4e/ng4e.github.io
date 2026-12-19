@@ -1,13 +1,20 @@
 {
   "id": "accenture-lbp",
   "key": 4,
-  "duration": "Octobre 2018 - Mars 2020",
+  "duration": "Janvier 2015 - Février 2016",
   "company": "Accenture",
   "client": "La Banque Postale",
-  "mission": "À compléter",
-  "context": "À compléter",
-  "role": "À compléter",
-  "tasks": ["À compléter"],
-  "technologies": ["À compléter"],
-  "results": ["À compléter"]
+  "mission": "Architecture, Conception, Développement",
+  "context": "Le programme « Cap Client 3.0 » de La Banque Postale s'intègre dans le programme de transformation digital du SI de la banque.",
+  "role": "Accompagnement de l'équipe d'architecture du SI de la banque en tant que Concepteur, Développeur, Référent",
+  "tasks": [
+    "Le choix, la configuration et l'installation des outils de développement sur les postes des développeurs.",
+    "Configuration, packaging et déploiement de NodeJS, Grunt pour les développements Javascript et Eclipse, Maven, Spring Boot pour les développements Java",
+    "Implémentation des archétypes de projets métiers avec Maven. Référent et support technique des équipes de développement"
+  ],
+  "technologies": ["stacks: Spring Framework 4.x (IOC, MVC, HATEOAS), Spring Boot 1.x, JBoss EAP 6.x, Java EE 7"],
+  "results": [
+    "Automatisation complète du poste du développeur à son arrivée : installation en 1 h au lieu de 2 jours.",
+    "Archétype Maven de projet métier prêt à l'emploi."
+  ]
 }

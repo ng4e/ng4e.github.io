@@ -274,7 +274,7 @@ const rules = [
   },
   {
     id: "C11",
-    enabled: false, // WEB-IMPL-11 turns it on
+    enabled: true, // WEB-IMPL-11: on
     title: '/experiences has no "À compléter" and no two missions with identical dates',
     run() {
       // A mission's dates are a range such as "Octobre 2018 - Mars 2020"; read from the page text.
