@@ -93,10 +93,12 @@ detail.
 ### Navbar and footer
 
 - Nav has three links: `Réalisations`, `Expériences`, `Idées & Opinions`, plus the FR/EN switch.
-- Desktop order, left to right: logo, then the three links directly after it on the left, then
-  the FR/EN switch alone on the column's right edge. The founder asked for the links on the left
-  so the switch always fits. Phones keep the existing hamburger menu, with the switch inside it
-  as today (the mockup shows the switch outside the menu on phones; that is not a requirement).
+- Desktop order is today's: logo on the column's left edge; the three links then the FR/EN switch
+  grouped on the right. The switch's right edge is the column's right edge, the same vertical as
+  the end of the hero line and of the content. The founder tried the links on the left and asked
+  for them back on the right, with FR/EN inside the centred layout.
+- Phones keep the existing hamburger menu, with the switch inside it as today (the mockup shows
+  the switch outside the menu on phones; that is not a requirement).
 - The logo stays the existing `Gt` mark; the mockup's "Gambetech" wordmark is a placeholder.
   - Réalisations and Idées & Opinions keep today's behaviour (anchor on the home, page elsewhere).
   - Expériences always goes to the merged page (`/experiences`, `/en/experiences`). **[call]**
@@ -111,10 +113,11 @@ detail.
    followed by the existing LinkedIn button (same Umami attributes), also on the column's left
    edge.
    - From `48rem` viewport width up: `white-space: nowrap`, and the font size follows the column
-     width so the line spans the column from edge to edge at every width (the mockup wraps the
-     `<h1>` in a size container and uses `font-size: 2.98cqw`; the factor depends on the font and
-     must be re-measured with Inter). It is always exactly one line and never wider than the
-     column.
+     width so the line spans the column from edge to edge at every width: its right edge lands on
+     the column's right edge, under the FR/EN switch. The mockup embeds the site's Inter file and
+     fits the line with a few lines of script; measured there, the line is one line of
+     `27.5px` in the `58rem` column, which is `2.967cqw` of a size container on the column. Either
+     way is acceptable; the site self-hosts Inter, so a CSS-only factor is deterministic.
    - Below `48rem` the line wraps: 67 characters cannot fit on one line of a phone at a readable
      size. The founder asked for one line and has seen it on desktop; wrapping on phones is a
      **[call]**. Make it wrap between terms, never leaving a line that starts with the " - "
@@ -219,9 +222,10 @@ longer shows the stack and now shows the first paragraph of `built`).
 ## Verification
 
 - `npm run build`, `npx astro check`, `npm run check` all pass.
-- At 1440, 1024 and 768 px the hero line is on one line, its left edge on the same vertical as
-  the logo and the content, and its right edge within the column; at 390 px it wraps without a
-  line that starts with a separator.
+- At 1920, 1440, 1024 and 768 px the hero line is on one line; its left edge is on the same
+  vertical as the logo and the content, and its right edge on the same vertical as the FR/EN
+  switch and the content's right edge, within 2 px. At 390 px it wraps without a line that starts
+  with a separator.
 - No page has horizontal scroll at 375 px.
 - `/expertises` and `/en/expertises` land on the merged page; neither is in the sitemap.
 - No Réalisations entry on the home or the products index shows a technology.
