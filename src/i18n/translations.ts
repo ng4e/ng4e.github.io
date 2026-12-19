@@ -100,7 +100,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "experiencesPage.header": "Références professionnelles",
     "experiencesPage.subtitle":
       "15+ années d'expérience dans des secteurs stratégiques",
-    "experiencesPage.cv.download": "Télécharger le CV",
     "experiencesPage.headerTitle": "Expériences",
 
     // Project card (5 keys)
@@ -245,7 +244,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "experiencesPage.header": "Professional references",
     "experiencesPage.subtitle":
       "15+ years of experience in strategic sectors",
-    "experiencesPage.cv.download": "Download CV",
     "experiencesPage.headerTitle": "Experience",
 
     // Project card (5 keys)
