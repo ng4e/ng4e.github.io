@@ -11,7 +11,7 @@ Built output (`dist/experiences/index.html`, `dist/en/experiences/index.html`):
 
 - `.pdf` or `/assets/` anywhere in the file: 0 matches in each
 - `<a>` inside `<main>`: 1 in each, `href="https://www.linkedin.com/in/samuelmolu/"` with `data-umami-event="contact-linkedin"`
-- `grep -r "Télécharger le CV\|Download CV" dist`: no match
+- the old button label, French or English, searched over all of `dist/`: no match
 
 `npm run check`: check-dist ok (C1–C13 pass, C11 off as before); Lighthouse ok, 6 pages, every score ≥ 99.
 
