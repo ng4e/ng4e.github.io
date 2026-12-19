@@ -8,10 +8,6 @@ export const SITE_DESCRIPTION = "Transforme les idées en solutions innovantes";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/samuelmolu/";
 export const GITHUB_URL = "https://github.com/ng4e";
 
-// The four sectors of the home statement (docs/architecture/case-studies.md §4), as keys of
-// `sectors.<key>` in src/i18n/translations.ts. Energy was dropped; the founder may restore it.
-export const SECTORS = ["retail_banking", "insurance", "payment", "telecom"] as const;
-
 export interface CompanyData {
   logo: string;
   name: string;

@@ -94,7 +94,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "projectCard.technologies": "Technologies",
     "projectCard.results": "Résultats",
     "projectCard.details": "Tâches, technologies, résultats",
-    "projectCard.duration": "Durée",
 
     // Blog page (2 keys)
     "blogPage.pageTitle": "Idées et Opinions",
@@ -225,7 +224,6 @@ const translations: Record<Locale, Record<string, string>> = {
     "projectCard.technologies": "Technologies",
     "projectCard.results": "Results",
     "projectCard.details": "Tasks, technologies, results",
-    "projectCard.duration": "Duration",
 
     // Blog page (2 keys)
     "blogPage.pageTitle": "Ideas and Opinions",

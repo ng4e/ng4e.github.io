@@ -1,13 +1,10 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import Card from "../../../components/ui/Card.astro";
-import Badge from "../../../components/ui/Badge.astro";
-import FormattedDate from "../../../components/FormattedDate.astro";
+import PostRow from "../../../components/PostRow.astro";
 import { t, type Locale } from "../../../i18n/translations";
 
 const locale = (Astro.currentLocale ?? "en") as Locale;
-const prefix = locale === "en" ? "/en" : "";
 
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -20,30 +17,17 @@ const posts = (await getCollection("blog")).sort(
   headerTitle={t("blogPage.pageTitle", locale)}
   locale={locale}
 >
-  <section class="py-20">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {posts.map((post) => (
-          <Card>
-            <div class="flex items-center gap-3 mb-3">
-              <Badge variant="surface" class="text-xs px-2 py-1">
-                {post.data.lang === "fr" ? "FR" : "EN"}
-              </Badge>
-              <span class="text-sm text-text-secondary">
-                <FormattedDate date={post.data.pubDate} locale={locale} />
-              </span>
-            </div>
-            <h3 class="text-xl font-semibold text-primary mb-2">
-              <a href={`${prefix}/blog/${post.id}/`} class="hover:text-accent transition-colors">
-                {post.data.title}
-              </a>
-            </h3>
-            <p class="text-base text-text-secondary line-clamp-3">
-              {post.data.description}
-            </p>
-          </Card>
-        ))}
-      </div>
+  <section class="py-12">
+    <div class="page-col">
+      {posts.length > 0 ? (
+        <ul class="rule-list">
+          {posts.map((post) => (
+            <li><PostRow post={post} locale={locale} as="h2" /></li>
+          ))}
+        </ul>
+      ) : (
+        <p class="text-text-secondary">{t("blog.emptyState", locale)}</p>
+      )}
     </div>
   </section>
 </BaseLayout>

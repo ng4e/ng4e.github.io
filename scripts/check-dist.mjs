@@ -338,7 +338,7 @@ const rules = [
   },
   {
     id: "C14",
-    enabled: false, // centred-layout plan, Task 5
+    enabled: true, // centred-layout plan, Task 5
     title: "every page lays out in the column",
     run() {
       for (const p of pages) {
