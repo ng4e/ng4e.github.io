@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Gambetech.com — the professional website for GambeTech, a software publisher (EURL) specialized in niche products. One-page landing with anchored navigation + dedicated sub-pages. Built with Astro (SSG), bilingual FR/EN, deployed to GitHub Pages via the `develop` branch.
+Gambetech.com — the professional website for GambeTech, a software publisher (EURL) specialized in niche products. A short landing page in one centred column + dedicated sub-pages. Built with Astro (SSG), bilingual FR/EN, deployed to GitHub Pages via the `develop` branch.
 
 **Core Value:** GambeTech is a software publisher / startup studio — not a consulting firm.
 
@@ -16,6 +16,7 @@ Gambetech.com — the professional website for GambeTech, a software publisher (
 | `npm run build` | Build production site to `./dist/` |
 | `npm run preview` | Preview built site locally |
 | `npx astro check` | Run TypeScript type checking |
+| `npm run check` | After a build: `check-dist.mjs` (rules on the HTML), `check-layout.mjs` (layout measured in Chrome), `lighthouse.mjs` |
 
 ## Architecture
 
@@ -28,8 +29,8 @@ Gambetech.com — the professional website for GambeTech, a software publisher (
 ### i18n
 
 - Astro built-in i18n: `defaultLocale: 'fr'`, `locales: ['fr', 'en']`, `prefixDefaultLocale: false`
-- French at root (`/`, `/expertises`), English prefixed (`/en/`, `/en/expertises`)
-- Translation dictionary: `src/i18n/translations.ts` — `t(key, locale)` helper, ~102 keys
+- French at root (`/`, `/experiences`), English prefixed (`/en/`, `/en/experiences`)
+- Translation dictionary: `src/i18n/translations.ts` — `t(key, locale)` helper, ~85 keys
 - Components receive `locale` prop, pages derive from `Astro.currentLocale`
 - Language switcher in Navbar (pure Astro, no React island)
 
@@ -59,13 +60,19 @@ One React island (`HeroBackground.tsx` and `Counter.tsx` were removed in v1):
 
 It uses `motion/react` with `LazyMotion + domAnimation` for bundle size and respects `prefers-reduced-motion`.
 
-The home metrics (`MetricsSection.astro`) are plain server-rendered markup: the final values are in the HTML, each number `<p>` carries `data-metric`, and the section fades in through `reveal`.
-
 ### UI Components (`src/components/ui/`)
 
 - `Button.astro` — Variants: primary/ghost. Sizes: default/small. Focus-visible ring. 44px tap target on mobile.
-- `Card.astro` — Variants: default/on-dark. Hover lift (-translate-y-1 + shadow).
-- `Badge.astro` — Variants: default/accent/surface. Rounded pill.
+- `Badge.astro` — Variants: default/accent/surface. Rounded pill. Used only for the Stack on case-study pages.
+
+### Layout: one centred column
+
+Every page lays out in one column, `page-col` (a Tailwind `@utility` in `src/styles/global.css`: `max-width: 58rem`, centred, `1.25rem` side padding). The navbar row, the home hero, the sub-page header strip, the main content and the footer all use it, so the logo, the hero line, the content and the FR/EN switch share a left and a right edge. Do not give a page its own `max-w-*`: rule C14 fails the build.
+
+- Lists are plain: `rule-list` (hairline above and under each item) and `dated-row` (date on the left from 40rem up). No cards, grids, badge clouds or counters.
+- Row components: `case-study/CaseStudyEntry.astro` (title, first paragraph of the problem, first paragraph of what was built), `MissionRow.astro` (a mission of the `projects` collection; `detail` adds context, role and a folded `<details>`), `PostRow.astro` (a blog post).
+- The home hero line is one line from 48rem up and spans the column exactly: its font size is a per-language `cqw` factor in `HeroSection.astro`. If `hero.statement` changes, re-measure the factor; `scripts/check-layout.mjs` fails until the line ends on the column's edge again.
+- Design and mockup: `docs/superpowers/specs/2026-12-19-centered-layout-design.md`.
 
 ### Design Tokens (`src/styles/global.css`)
 
@@ -88,9 +95,9 @@ The home metrics (`MetricsSection.astro`) are plain server-rendered markup: the 
 
 | Route | Source |
 |-------|--------|
-| `/` | `src/pages/index.astro` (landing page, 7 sections) |
-| `/expertises` | `src/pages/expertises.astro` |
-| `/experiences` | `src/pages/experiences.astro` |
+| `/` | `src/pages/index.astro` (landing page, 4 blocks: hero line, Réalisations, Expériences, Idées et Opinions) |
+| `/experiences` | `src/pages/experiences.astro` (expertises, missions and client logos on one page) |
+| `/expertises` | redirect to `/experiences` (`redirects` in `astro.config.mjs`; same for `/en/expertises`) |
 | `/products` | `src/pages/products.astro` |
 | `/blog` | `src/pages/blog/index.astro` |
 | `/blog/[slug]` | `src/pages/blog/[...slug].astro` |
@@ -112,7 +119,7 @@ The home metrics (`MetricsSection.astro`) are plain server-rendered markup: the 
 
 - OG tags, Twitter card, hreflang (fr/en/x-default), canonical URL on every page
 - JSON-LD Organisation schema on landing pages
-- `robots.txt` and `sitemap-index.xml` (16 URLs, both locales)
+- `robots.txt` and `sitemap-index.xml` (18 URLs, both locales)
 - Lazy loading on company logo images
 
 ## Deployment
@@ -124,7 +131,7 @@ GitHub Actions workflow (`.github/workflows/deploy.yml`) triggers on pushes to `
 - Blog posts use numbered prefixes (e.g., `001-building-for-passion-projects.md`)
 - Project JSON files named after the company/engagement (e.g., `slashup.json`, `acn_sg.json`)
 - Components use scoped styles; global CSS in `src/styles/global.css`
-- Section components in `src/components/sections/` — one per landing page section
+- Section components in `src/components/sections/` — one per landing page block
 - Tailwind utility classes directly in `.astro` templates
 - `@lucide/astro` icons use kebab-case props (`stroke-width` not `strokeWidth`)
 - Entrance animations via `animate-on-scroll` class + `data-animate` attribute

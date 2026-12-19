@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "node scripts/check-dist.mjs && node scripts/lighthouse.mjs"
+    "check": "node scripts/check-dist.mjs && node scripts/check-layout.mjs && node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
