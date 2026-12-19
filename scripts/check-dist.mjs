@@ -427,6 +427,11 @@ const rules = [
         const p = byPath.get(path);
         if (!p) { fail("C17", path, "page missing"); continue; }
         const main = mainOf(p.html);
+        // The browser tab says what the page heading says (it read "Références" under "Expériences").
+        const tabTitle = (p.html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "").trim();
+        const heading = (p.html.match(/<h1\b[^>]*>([^<]*)<\/h1>/i)?.[1] ?? "").trim();
+        if (!heading || tabTitle !== heading)
+          fail("C17", p.file, `<title> "${tabTitle}" is not the page heading "${heading}"`);
         if (!inOrder(main, ["expertises", "references", "clients"]))
           fail("C17", p.file, "ids expertises, references, clients are not in <main> in that order");
         const all = tags(main);

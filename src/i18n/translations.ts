@@ -82,7 +82,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "productsPage.empty": "Aucun produit publié pour le moment : les études de cas sont en cours de rédaction.",
 
     // Experiences page (6 keys)
-    "experiencesPage.pageTitle": "Références",
+    "experiencesPage.pageTitle": "Expériences",
     "experiencesPage.pageDesc": "15+ années d'expériences",
     "experiencesPage.header": "Références professionnelles",
     "experiencesPage.headerTitle": "Expériences",
@@ -212,7 +212,7 @@ const translations: Record<Locale, Record<string, string>> = {
     "productsPage.empty": "No product published yet: the case studies are being written.",
 
     // Experiences page (6 keys)
-    "experiencesPage.pageTitle": "References",
+    "experiencesPage.pageTitle": "Experience",
     "experiencesPage.pageDesc": "15+ years of experience",
     "experiencesPage.header": "Professional references",
     "experiencesPage.headerTitle": "Experience",

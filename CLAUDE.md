@@ -49,7 +49,7 @@ All pages use `BaseLayout.astro` with props: `title`, `description`, `headerTitl
 - `<main id="main-content">` for content
 - Footer with 3 columns
 - Umami analytics (async/defer)
-- Animation observer script for `animate-on-scroll` elements
+- Animation observer script for `reveal` elements
 
 Blog posts use `BlogPost.astro` which wraps `BaseLayout` with `prose` typography styling.
 
@@ -134,5 +134,4 @@ GitHub Actions workflow (`.github/workflows/deploy.yml`) triggers on pushes to `
 - Section components in `src/components/sections/` — one per landing page block
 - Tailwind utility classes directly in `.astro` templates
 - `@lucide/astro` icons use kebab-case props (`stroke-width` not `strokeWidth`)
-- Entrance animations via `animate-on-scroll` class + `data-animate` attribute
-- Stagger via `stagger-item` class with `--stagger-delay` CSS custom property
+- Entrance animations via the `reveal` class (observer in `BaseLayout.astro`); only the three home blocks carry it. Do not put it on a long list: a section taller than about six viewports never reaches the observer's threshold and stays invisible

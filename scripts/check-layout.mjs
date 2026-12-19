@@ -97,15 +97,35 @@ try {
     args: process.env.CI ? ["--no-sandbox"] : [],
   });
 
-  async function open(path, width, height = 900, setup) {
+  // Every page goes through here. Requests to any other host are aborted: the pages load the
+  // production analytics script, and a check must not send page views. `blockFonts` also aborts
+  // the web fonts; `css` is injected as soon as <head> exists, before the page's own scripts run.
+  async function open(path, width, { height = 900, blockFonts = false, css = "" } = {}) {
     const page = await browser.newPage();
     await page.setViewport({ width, height });
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
-    if (setup) await setup(page);
+    await page.setRequestInterception(true);
+    page.on("request", (r) => {
+      const local = r.url().startsWith(base) || r.url().startsWith("data:");
+      if (!local || (blockFonts && /\.woff2?(\?|$)/.test(r.url()))) r.abort();
+      else r.continue();
+    });
+    page.on("requestfinished", (r) => {
+      if (!r.url().startsWith(base) && !r.url().startsWith("data:")) check("local-only", path, false, `request to ${r.url()} went out`);
+    });
+    if (css)
+      await page.evaluateOnNewDocument((text) => {
+        new MutationObserver((_, observer) => {
+          if (!document.head) return;
+          observer.disconnect();
+          document.head.appendChild(Object.assign(document.createElement("style"), { textContent: text }));
+        }).observe(document, { childList: true, subtree: true });
+      }, css);
     await page.goto(base + path, { waitUntil: "networkidle0" });
     await page.evaluate(() => document.fonts.ready);
     return page;
   }
+  groups.set("local-only", true);
 
   // hero: one line, edges on the column's edges
   for (const home of HOMES)
@@ -148,14 +168,20 @@ try {
     await page.close();
   }
 
-  // no-font: the hero line in a fallback font must not make the page scroll sideways
-  {
-    const page = await open("/", 1024, 900, async (p) => {
-      await p.setRequestInterception(true);
-      p.on("request", (r) => (/\.woff2?(\?|$)/.test(r.url()) ? r.abort() : r.continue()));
-    });
+  // no-font: the web font is blocked and the line is widened the way a wide fallback font would
+  // widen it (letter-spacing, so the result does not depend on the fonts this machine has). The
+  // line must still be one line, end inside the column, and not make the page scroll sideways.
+  for (const width of [1024, 768]) {
+    const page = await open("/", width, { blockFonts: true, css: "#hero h1 { letter-spacing: 0.08em !important; }" });
     const o = await page.evaluate(overflow);
-    check("no-font", "/ @1024", o.scroll <= o.inner, `scrollWidth ${o.scroll} > ${o.inner}`);
+    const m = await page.evaluate(measureHero);
+    const where = `/ @${width}`;
+    check("no-font", where, o.scroll <= o.inner, `scrollWidth ${o.scroll} > ${o.inner}`);
+    if (m.error) check("no-font", where, false, m.error);
+    else {
+      check("no-font", where, m.lines === 1, `${m.lines} lines`);
+      check("no-font", where, m.text.right <= (m.heroCol?.right ?? 0) + TOL, `line right ${px(m.text.right)}, column right ${px(m.heroCol?.right)}`);
+    }
     await page.close();
   }
 
@@ -169,6 +195,29 @@ try {
       return el && nav ? { top: el.getBoundingClientRect().top, nav: nav.getBoundingClientRect().bottom } : null;
     }, target.split("#")[1]);
     check("anchors", target, a !== null && a.top >= a.nav - TOL, a ? `target top ${px(a.top)}, navbar bottom ${px(a.nav)}` : "target or navbar missing");
+    await page.close();
+  }
+
+  // menu: the phone menu overlay covers the whole screen, on a sub-page and on the scrolled home
+  for (const [path, scrollY] of [["/experiences/", 0], ["/", 500]]) {
+    const page = await open(path, 375, { height: 667 });
+    const where = `${path} @375${scrollY ? ` scrolled ${scrollY}` : ""}`;
+    try {
+      await page.waitForSelector("#navbar astro-island:not([ssr])", { timeout: 5000 });
+      await page.evaluate((y) => window.scrollTo(0, y), scrollY);
+      await new Promise((r) => setTimeout(r, 300));
+      await page.click("#navbar button");
+      await new Promise((r) => setTimeout(r, 700));
+      const o = await page.evaluate(() => {
+        const el = document.querySelector('#navbar [class*="inset-0"]');
+        const r = el?.getBoundingClientRect();
+        return r ? { top: r.top, height: r.height, inner: window.innerHeight } : null;
+      });
+      check("menu", where, o !== null && o.top <= TOL && o.height >= o.inner - TOL,
+        o ? `overlay top ${px(o.top)}, height ${px(o.height)}, viewport ${o.inner}` : "no overlay after opening the menu");
+    } catch (error) {
+      check("menu", where, false, error.message);
+    }
     await page.close();
   }
 
