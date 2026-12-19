@@ -11,31 +11,23 @@ const translations: Record<Locale, Record<string, string>> = {
     "nav.blog": "Idées & Opinions",
 
     // Hero (2 keys)
-    "hero.statement":
-      "Quinze ans de logiciel en banque, assurance, paiement et télécom. GambeTech construit et exploite ses produits, et tient le rôle de CTO pour des fondateurs.",
+    "hero.statement": "Architecture - Planification - Conception - Intégration de Systèmes",
     "hero.contact": "Échanger sur LinkedIn",
 
     // Home case studies (2 keys)
     "home.caseStudies.title": "Réalisations",
     "home.caseStudies.empty": "Les études de cas sont en cours de rédaction.",
 
-    // Sectors (8 keys)
-    "sectors.title": "Secteurs d'intervention",
-    "sectors.subtitle":
-      "Une expertise développée au sein de secteurs exigeants où performance et fiabilité sont essentielles.",
+    // Home experiences (2 keys)
+    "home.experiences.title": "Expériences",
+    "home.experiences.more": "Expertises et missions en détail",
+
+    // Sectors (5 keys)
     "sectors.retail_banking": "Banque de détail",
     "sectors.insurance": "Assurance",
     "sectors.payment": "Monétique",
     "sectors.telecom": "Télécom",
     "sectors.energy": "Énergie",
-    "sectors.logos.title": "Clients et partenaires",
-
-    // Metrics (5 keys)
-    "metrics.title": "Expériences",
-    "metrics.years": "Années d'expertise cumulée",
-    "metrics.sectors": "Secteurs stratégiques",
-    "metrics.founded": "Année de création",
-    "metrics.products": "Produits",
 
     // Blog preview (4 keys)
     "blog.title": "Idées et Opinions",
@@ -153,31 +145,23 @@ const translations: Record<Locale, Record<string, string>> = {
     "nav.blog": "Ideas & Opinions",
 
     // Hero (2 keys)
-    "hero.statement":
-      "Fifteen years of software in banking, insurance, payments and telecom. GambeTech builds and runs its own products, and acts as CTO for founders.",
+    "hero.statement": "Architecture - Planning - Design - Systems Integration",
     "hero.contact": "Get in touch on LinkedIn",
 
     // Home case studies (2 keys)
     "home.caseStudies.title": "Work",
     "home.caseStudies.empty": "Case studies are being written.",
 
-    // Sectors (8 keys)
-    "sectors.title": "Areas of expertise",
-    "sectors.subtitle":
-      "Expertise developed in demanding sectors where performance and reliability are essential.",
+    // Home experiences (2 keys)
+    "home.experiences.title": "Experience",
+    "home.experiences.more": "Expertise and missions in detail",
+
+    // Sectors (5 keys)
     "sectors.retail_banking": "Retail Banking",
     "sectors.insurance": "Insurance",
     "sectors.payment": "Payment Systems",
     "sectors.telecom": "Telecom",
     "sectors.energy": "Energy",
-    "sectors.logos.title": "Clients and partners",
-
-    // Metrics (5 keys)
-    "metrics.title": "Experience",
-    "metrics.years": "Years of cumulative expertise",
-    "metrics.sectors": "Strategic sectors",
-    "metrics.founded": "Year founded",
-    "metrics.products": "Products",
 
     // Blog preview (4 keys)
     "blog.title": "Ideas and Opinions",

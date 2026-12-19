@@ -1,4 +1,5 @@
-// Checks on the built site (docs/architecture/case-studies.md §7, rules C1–C13).
+// Checks on the built site (docs/architecture/case-studies.md §7, rules C1–C18; C9 and C13 went
+// with the home metrics band they read).
 // Node only, no dependency: walks <dir>/**/*.html and reads it with regexes and string search.
 //
 //   node scripts/check-dist.mjs [dir] [--all]
@@ -272,22 +273,6 @@ const rules = [
     },
   },
   {
-    id: "C9",
-    enabled: true, // WEB-IMPL-03: on
-    title: "data-product-count on the homes equals the product case studies in dist/",
-    run() {
-      const products = new Set(caseStudies.filter((p) => p.kind === "product").map((p) => p.slug)).size;
-      for (const home of HOMES) {
-        const p = byPath.get(home);
-        const counts = p ? tags(p.html).filter((t) => t.attrs.has("data-product-count")) : [];
-        if (counts.length === 0) fail("C9", p?.file ?? home, "no data-product-count");
-        for (const t of counts)
-          if (t.attrs.get("data-product-count") !== String(products))
-            fail("C9", p.file, `data-product-count="${t.attrs.get("data-product-count")}", ${products} product page(s)`);
-      }
-    },
-  },
-  {
     id: "C10",
     enabled: true, // WEB-IMPL-05: on
     title: "legal pages carry the company's legal details",
@@ -352,27 +337,6 @@ const rules = [
     },
   },
   {
-    id: "C13",
-    enabled: true, // WEB-IMPL-17: on
-    title: "visible product count on the homes equals data-product-count",
-    run() {
-      for (const home of HOMES) {
-        const p = byPath.get(home);
-        if (!p) { fail("C13", home, "page missing"); continue; }
-        const count = tags(p.html).find((t) => t.attrs.has("data-product-count"))?.attrs.get("data-product-count");
-        const metrics = [...p.html.matchAll(/<p\b((?:[^>"']|"[^"]*"|'[^']*')*)>([\s\S]*?)<\/p>/gi)]
-          .map(([, a, inner]) => ({ id: attrs(a).get("data-metric"), text: text(inner) }))
-          .filter((m) => m.id !== undefined);
-        const products = metrics.find((m) => m.id === "products");
-        if (!products) fail("C13", p.file, 'no <p data-metric="products">');
-        else if (products.text !== count)
-          fail("C13", p.file, `products reads "${products.text}", data-product-count="${count ?? "(none)"}"`);
-        for (const m of metrics)
-          if (m.text === "" || m.text === "0") fail("C13", p.file, `data-metric="${m.id}" reads "${m.text}"`);
-      }
-    },
-  },
-  {
     id: "C14",
     enabled: false, // centred-layout plan, Task 5
     title: "every page lays out in the column",
@@ -393,7 +357,7 @@ const rules = [
   },
   {
     id: "C15",
-    enabled: false, // centred-layout plan, Task 3
+    enabled: true, // centred-layout plan, Task 3
     title: "home outline: statement, then realisations, experiences, blog; no metrics",
     run() {
       for (const home of HOMES) {
@@ -429,7 +393,7 @@ const rules = [
   },
   {
     id: "C16",
-    enabled: false, // centred-layout plan, Task 3
+    enabled: true, // centred-layout plan, Task 3
     title: "réalisations entries are a title and two paragraphs, no technologies",
     run() {
       for (const path of [...HOMES, ...PRODUCT_INDEXES]) {

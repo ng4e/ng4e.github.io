@@ -1,0 +1,21 @@
+---
+// One mission of the `projects` collection as a dated row: the dates on the left, the company,
+// client and mission on the right. The collection is French only, so the row says so on EN pages.
+import type { CollectionEntry } from "astro:content";
+import type { Locale } from "../i18n/translations";
+
+interface Props {
+  project: CollectionEntry<"projects">["data"];
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+---
+
+<div class="dated-row" data-mission={project.id} lang={locale !== "fr" ? "fr" : undefined}>
+  <p class="text-sm text-text-secondary sm:pt-0.5">{project.duration.trim()}</p>
+  <div>
+    <p class="font-semibold text-primary">{project.company} <span class="font-medium text-accent">· {project.client}</span></p>
+    <p class="text-base text-text-secondary">{project.mission}</p>
+  </div>
+</div>
