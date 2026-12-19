@@ -198,6 +198,27 @@ try {
     await page.close();
   }
 
+  // nav-solid: the home navbar is transparent at the top of the page, and solid as soon as the hero's
+  // line or button passes under it (the button showed behind the logo after a jump to #realisations)
+  for (const [target, width, scrollY] of [["/", 1440, 0], ["/", 1440, 100], ["/#realisations", 1440, null], ["/#realisations", 375, null], ["/en/#blog", 1440, null]]) {
+    const page = await open(target, width);
+    if (scrollY !== null) await page.evaluate((y) => window.scrollTo(0, y), scrollY);
+    await new Promise((r) => setTimeout(r, 400));
+    const n = await page.evaluate(() => {
+      const nav = document.getElementById("navbar");
+      const bottom = nav.getBoundingClientRect().bottom;
+      const under = [...document.querySelectorAll("#hero h1, #hero a")].filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > 0 && r.top < bottom;
+      }).map((el) => el.tagName.toLowerCase());
+      return { solid: nav.classList.contains("scrolled"), under, y: Math.round(window.scrollY) };
+    });
+    const where = `${target} @${width}${scrollY !== null ? ` scrolled ${scrollY}` : ""}`;
+    if (scrollY === 0) check("nav-solid", where, !n.solid, "the navbar is solid at the top of the home");
+    else check("nav-solid", where, n.under.length === 0 || n.solid, `at scroll ${n.y} the hero's ${n.under.join(", ")} is under a transparent navbar`);
+    await page.close();
+  }
+
   // menu: the phone menu overlay covers the whole screen, on a sub-page and on the scrolled home
   for (const [path, scrollY] of [["/experiences/", 0], ["/", 500]]) {
     const page = await open(path, 375, { height: 667 });

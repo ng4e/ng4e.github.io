@@ -40,9 +40,15 @@ const projects = defineCollection({
 // (docs/architecture/case-studies.md §1). Every field is required.
 const text = z.string().trim().min(1);
 const list = z.array(text).min(1);
+// The short introduction (« En bref »): printed as it is in the lists of the home and of the
+// product index, and at the top of the case-study page. One paragraph: nothing splits it.
+const summary = text.refine((value) => !/\n\s*\n/.test(value), {
+  message: "summary is one paragraph (no blank line)",
+});
 const caseStudyLang = z
   .object({
     title: text,
+    summary,
     problem: text,
     built: text,
     production: text,
