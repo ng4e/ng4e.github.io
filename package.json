@@ -29,6 +29,8 @@
     "typescript": "^5.8.2"
   },
   "devDependencies": {
-    "lighthouse": "^12.8.2"
+    "chrome-launcher": "^1.2.2",
+    "lighthouse": "^12.8.2",
+    "puppeteer-core": "^24.43.1"
   }
 }

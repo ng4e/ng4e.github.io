@@ -3,11 +3,10 @@
 // below 95 in performance, accessibility, best practices or SEO. Needs Chrome (CHROME_PATH or the
 // system install).
 
-import { execFile, spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { createServer } from "node:net";
-import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { bin, startPreview } from "./preview.mjs";
 
 const THRESHOLD = 95;
 const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
@@ -15,36 +14,12 @@ const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
 // WEB-IMPL-03 removed those links and turned it on.
 const EN_HOME = true;
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const bin = (name) => fileURLToPath(new URL(`../node_modules/.bin/${name}`, import.meta.url));
 const published = JSON.parse(readFileSync(new URL("./published.json", import.meta.url), "utf8"));
 const pages = [
   "/",
   ...(EN_HOME ? ["/en/"] : []),
   ...published.flatMap((slug) => [`/realisations/${slug}/`, `/en/work/${slug}/`]),
 ];
-
-function freePort() {
-  return new Promise((resolve, reject) => {
-    const server = createServer();
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => {
-      const { port } = server.address();
-      server.close(() => resolve(port));
-    });
-  });
-}
-
-async function waitUntilUp(url, server, log) {
-  for (let i = 0; i < 60; i++) {
-    if (server.exitCode !== null) throw new Error(`astro preview exited (${server.exitCode}):\n${log()}`);
-    try {
-      if ((await fetch(url)).ok) return;
-    } catch {}
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  throw new Error(`astro preview did not answer at ${url} within 30 s:\n${log()}`);
-}
 
 async function audit(url) {
   const flags = ["--headless=new", ...(process.env.CI ? ["--no-sandbox"] : [])].join(" ");
@@ -58,28 +33,12 @@ async function audit(url) {
   return lhr;
 }
 
-const port = await freePort();
-const base = `http://127.0.0.1:${port}`;
-let output = "";
-// Own process group, so stopping it also stops anything it spawned.
-const server = spawn(bin("astro"), ["preview", "--host", "127.0.0.1", "--port", String(port)], {
-  cwd: root,
-  detached: true,
-  stdio: ["ignore", "pipe", "pipe"],
-});
-server.stdout.on("data", (d) => (output += d));
-server.stderr.on("data", (d) => (output += d));
-const stop = () => {
-  try {
-    process.kill(-server.pid, "SIGTERM");
-  } catch {}
-};
-process.on("SIGINT", () => (stop(), process.exit(130)));
-process.on("SIGTERM", () => (stop(), process.exit(143)));
-
 let failed = false;
+let stop = () => {};
 try {
-  await waitUntilUp(`${base}/`, server, () => output);
+  const preview = await startPreview();
+  stop = preview.stop;
+  const { base } = preview;
   console.log(`lighthouse: mobile preset, threshold ${THRESHOLD}, ${pages.length} page(s) on ${base}`);
   for (const page of pages) {
     const lhr = await audit(base + page);

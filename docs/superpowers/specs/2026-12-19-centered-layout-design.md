@@ -115,9 +115,11 @@ detail.
    - From `48rem` viewport width up: `white-space: nowrap`, and the font size follows the column
      width so the line spans the column from edge to edge at every width: its right edge lands on
      the column's right edge, under the FR/EN switch. The mockup embeds the site's Inter file and
-     fits the line with a few lines of script; measured there, the line is one line of
-     `27.5px` in the `58rem` column, which is `2.967cqw` of a size container on the column. Either
-     way is acceptable; the site self-hosts Inter, so a CSS-only factor is deterministic.
+     fits the line with a few lines of script. The site does it in CSS: the size container is the
+     column's content box (`55.5rem`, the `58rem` column minus its side padding), and the font
+     size is `3.1cqw` in French and `3.82cqw` in English. Measured in Inter weight 600, the French
+     line is `32.248em` wide and the English `26.152em`; the site self-hosts Inter, so the factors
+     are deterministic, and `scripts/check-layout.mjs` fails if the copy changes without them.
    - Below `48rem` the line wraps: 67 characters cannot fit on one line of a phone at a readable
      size. The founder asked for one line and has seen it on desktop; wrapping on phones is a
      **[call]**. Make it wrap between terms, never leaving a line that starts with the " - "
