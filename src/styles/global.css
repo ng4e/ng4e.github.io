@@ -27,6 +27,37 @@
   --radius-xl: 0.75rem;
 }
 
+/* The one centred column (docs/superpowers/specs/2026-12-19-centered-layout-design.md): navbar row,
+   hero, header strip, main content and footer all use it, so they share a left and a right edge.
+   58rem includes the side padding: the content box is 55.5rem. */
+@utility page-col {
+  max-width: 58rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@layer components {
+  /* A plain list: a hairline above it and under each item. */
+  .rule-list {
+    @apply list-none m-0 p-0 border-t border-slate-200;
+  }
+  .rule-list > li {
+    @apply py-5 border-b border-slate-200;
+  }
+
+  /* A dated row: the date on the left from 40rem up, stacked on phones. */
+  .dated-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .dated-row {
+      grid-template-columns: 11.5rem 1fr;
+    }
+  }
+}
+
 /* Smooth scroll for anchor navigation */
 html {
   scroll-behavior: smooth;

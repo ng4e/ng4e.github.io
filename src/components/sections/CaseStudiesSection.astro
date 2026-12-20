@@ -1,0 +1,28 @@
+---
+import CaseStudyEntry from "../case-study/CaseStudyEntry.astro";
+import { getPublishedCaseStudies } from "../../lib/case-studies";
+import { t, type Locale } from "../../i18n/translations";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "fr" } = Astro.props;
+// Products first, then missions, by `order` (sorted by getPublishedCaseStudies).
+const caseStudies = await getPublishedCaseStudies();
+---
+
+<section id="realisations" class="pt-12 scroll-mt-20 reveal">
+  <div class="page-col">
+    <h2 class="text-2xl font-semibold text-primary mb-5">{t("home.caseStudies.title", locale)}</h2>
+    {caseStudies.length > 0 ? (
+      <ul class="rule-list">
+        {caseStudies.map((entry) => (
+          <li><CaseStudyEntry entry={entry} locale={locale} /></li>
+        ))}
+      </ul>
+    ) : (
+      <p class="text-text-secondary">{t("home.caseStudies.empty", locale)}</p>
+    )}
+  </div>
+</section>

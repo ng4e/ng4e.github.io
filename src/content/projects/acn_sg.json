@@ -1,13 +1,16 @@
 {
   "id": "accenture-sg",
   "key": 5,
-  "duration": "Octobre 2018 - Mars 2020",
+  "duration": "Février 2012 - Novembre 2014",
   "company": "Accenture",
   "client": "Société Générale",
-  "mission": "À compléter",
-  "context": "À compléter",
-  "role": "À compléter",
-  "tasks": ["À compléter"],
-  "technologies": ["À compléter"],
-  "results": ["À compléter"]
+  "mission": "Conception, Gestion des Livraisons, Développement",
+  "context": "Le programme Convergence est un programme de fusion des SI du conseiller de clientèle du Crédit du Nord et de la Société Générale.",
+  "role": "Concepteur, Développeur et responsable de Release pour un portail Java EE 5, déployé sur Oracle Weblogic Portal et implémenté avec Spring Framework, Spring Webflow et JSF.",
+  "tasks": [
+    "Modélisation des portlets avec IBM Rational Software Architect.",
+    "Automatisation du déploiement des applications sur l'environnement de Test."
+  ],
+  "technologies": ["stacks: Java EE 5, Oracle Weblogic Portal, Weblogic Server, IBM Rational Software Architect, Spring Framework, Spring Webflow, JSF"],
+  "results": ["Optimisation de la gestion des releases"]
 }

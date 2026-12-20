@@ -4,11 +4,13 @@
 export const SITE_TITLE = "Gambetech";
 export const SITE_DESCRIPTION = "Transforme les idées en solutions innovantes";
 
+// Identity links (docs/architecture/case-studies.md §5): no URL literal elsewhere.
+export const LINKEDIN_URL = "https://www.linkedin.com/in/samuelmolu/";
+export const GITHUB_URL = "https://github.com/ng4e";
+
 export interface CompanyData {
-  id: string;
   logo: string;
   name: string;
-  caseStudy: string;
 }
 
 export interface Project {
@@ -28,66 +30,28 @@ export interface Project {
   results: string[];
 }
 
+// The logo wall keeps only the logos legible at 375 px (WEB-FT-13, option b; docs/qa/WEB-IMPL-16).
+// Each file is the original cropped to its wordmark on a transparent background.
 export const companies: CompanyData[] = [
   {
-    id: "slashup",
-    logo: "/logo-slashup.png",
-    name: "Slashup Studio",
-    caseStudy: "https://www.slashup.studio/use-cases/maif-international",
-  },
-  {
-    id: "slashup",
     logo: "/logo-mi.png",
     name: "MAIF International",
-    caseStudy: "https://www.slashup.studio/use-cases/maif-international",
   },
   {
-    id: "sii-mediterranee",
-    logo: "/logo-sii-aix.png",
-    name: "SII Méditerannée",
-    caseStudy: "#sii-mediterranee",
-  },
-  {
-    id: "sii-mediterranee",
     logo: "/logo-monext.png",
     name: "Monext",
-    caseStudy: "#monext",
   },
   {
-    id: "devoteam",
-    logo: "/logo-devoteam.png",
-    name: "Devoteam",
-    caseStudy: "#devoteam",
-  },
-  {
-    id: "devoteam",
-    logo: "/logo-ditto.png",
-    name: "Ditto Bank",
-    caseStudy: "#ditto-bank",
-  },
-  {
-    id: "accenture",
     logo: "/logo-accenture.png",
     name: "Accenture",
-    caseStudy: "#accenture",
   },
   {
-    id: "accenture-lbp",
-    logo: "/logo-lbp.png",
-    name: "La Banque Postale",
-    caseStudy: "#banque-postale",
-  },
-  {
-    id: "accenture-sg",
     logo: "/logo-sg.png",
     name: "Société Générale",
-    caseStudy: "#societe-generale",
   },
   {
-    id: "sopra-group",
     logo: "/logo-sopra.png",
-    name: "Sopra Group",
-    caseStudy: "#sopra-group",
+    name: "Sopra Steria",
   },
   // Add more companies as needed
 ];

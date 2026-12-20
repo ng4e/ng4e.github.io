@@ -11,7 +11,8 @@ const resolvedLocale = locale ?? (Astro.currentLocale as Locale) ?? "fr";
 ---
 
 <BaseLayout title={title} description={description} headerTitle={title} locale={resolvedLocale}>
-  <article class="prose prose-lg mx-auto max-w-3xl px-4 py-12 prose-headings:text-primary prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-blockquote:border-accent prose-strong:text-primary">
+  <div class="page-col">
+  <article class="prose prose-lg max-w-none py-12 prose-headings:text-primary prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-blockquote:border-accent prose-strong:text-primary">
     <div class="mb-8 text-text-secondary text-sm">
       <FormattedDate date={pubDate} locale={resolvedLocale} />
       {updatedDate && (
@@ -22,4 +23,20 @@ const resolvedLocale = locale ?? (Astro.currentLocale as Locale) ?? "fr";
     </div>
     <slot />
   </article>
+  </div>
 </BaseLayout>
+
+<style>
+  /* The standard blog picture: a centred 3:4 frame. Posts carry no size. */
+  article :global(img) {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    margin: 1.5rem auto;
+    border-radius: 0.25rem;
+  }
+</style>

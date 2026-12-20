@@ -13,6 +13,12 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  // The Expertises page merged into Expériences (docs/superpowers/specs/2026-12-19-centered-layout-design.md).
+  // GitHub Pages has no server redirects: Astro writes a meta-refresh page at each old URL.
+  redirects: {
+    "/expertises": "/experiences",
+    "/en/expertises": "/en/experiences",
+  },
   integrations: [mdx(), sitemap(), react()],
   vite: {
     plugins: [tailwindcss()],

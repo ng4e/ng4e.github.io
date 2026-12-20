@@ -1,41 +1,60 @@
 ---
 import Layout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import ProjectCard from "../../components/ProjectCard.astro";
+import MissionRow from "../../components/MissionRow.astro";
 import Button from "../../components/ui/Button.astro";
-import { Download } from "@lucide/astro";
+import { LINKEDIN_URL, companies } from "../../consts";
 import { t, type Locale } from "../../i18n/translations";
 
 const locale = (Astro.currentLocale ?? "en") as Locale;
 
-const projects = (await getCollection("projects")).sort(
-    (a, b) => a.data.key - b.data.key,
-);
+const projects = (await getCollection("projects")).sort((a, b) => a.data.key - b.data.key);
 
-const pdfPath = "/assets/MOLU_N_Samuel_CV_FR_v042025.2-2.pdf";
+// The five sectors of the former Expertises page (the home statement's four, plus energy).
+const sectors = ["retail_banking", "insurance", "payment", "telecom", "energy"].map((key) => t(`sectors.${key}`, locale));
+
+// "tech" is a list of tools and has no level.
+const expertises = ["vision", "project", "fullstack", "agile", "tech"].map((id) => ({
+  id,
+  title: t(`expertises.${id}.title`, locale),
+  level: id === "tech" ? "" : t(`expertises.${id}.level`, locale),
+  body: t(`expertises.${id}.body`, locale),
+}));
 ---
 
 <Layout title={t("experiencesPage.pageTitle", locale)} description={t("experiencesPage.pageDesc", locale)} headerTitle={t("experiencesPage.headerTitle", locale)} locale={locale}>
-  <section class="bg-white py-12 reveal">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-semibold text-primary mb-2">{t("experiencesPage.header", locale)}</h2>
-        <p class="text-base text-text-secondary">{t("experiencesPage.subtitle", locale)}</p>
-      </div>
-      <Button variant="ghost" href={pdfPath} class="mt-4 sm:mt-0">
-        <Fragment slot="icon"><Download class="w-5 h-5" /></Fragment>
-        {t("experiencesPage.cv.download", locale)}
-      </Button>
-    </div>
-  </section>
+  <div class="page-col pb-16">
+    <section class="pt-12">
+      <h2 class="text-2xl font-semibold text-primary mb-1">{t("expertises.header", locale)}</h2>
+      <p class="text-base text-text-secondary mb-3">{t("expertises.subtitle", locale)}</p>
+      <p class="text-base text-text mb-5">{sectors.join(" · ")}</p>
+      <Button variant="ghost" href={LINKEDIN_URL} data-umami-event="contact-linkedin" data-umami-event-placement="experiences">{t("hero.contact", locale)}</Button>
+    </section>
 
-  <section class="bg-surface py-20 reveal">
-    <div class="max-w-4xl mx-auto px-4 space-y-8">
-      {projects.map((project, i) => (
-        <div class="stagger-item" style={`--stagger-delay: ${i}`} id={project.data.id}>
-          <ProjectCard project={project.data} locale={locale} />
-        </div>
-      ))}
-    </div>
-  </section>
+    <section id="expertises" class="pt-12 scroll-mt-20">
+      <h2 class="text-2xl font-semibold text-primary mb-5">{t("experiencesPage.expertises.title", locale)}</h2>
+      <ul class="rule-list">
+        {expertises.map(({ id, title, level, body }) => (
+          <li data-expertise={id}>
+            <h3 class="font-semibold text-primary">{title}{level && <span class="ml-2 text-xs font-semibold uppercase tracking-wide text-accent">{level}</span>}</h3>
+            <p class="text-base text-text-secondary mt-1">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="references" class="pt-12 scroll-mt-20">
+      <h2 class="text-2xl font-semibold text-primary mb-5">{t("experiencesPage.header", locale)}</h2>
+      <ul id="clients" aria-label={t("expertises.clients.title", locale)} class="flex flex-wrap items-center gap-x-10 gap-y-6 mb-5">
+        {companies.map((c) => (
+          <li><img src={c.logo} alt={c.name} loading="lazy" class="h-10 w-32 object-contain grayscale opacity-60" /></li>
+        ))}
+      </ul>
+      <ul class="rule-list">
+        {projects.map((project) => (
+          <li><MissionRow project={project.data} locale={locale} detail /></li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </Layout>

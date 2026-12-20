@@ -1,0 +1,133 @@
+# FR: the founder's text (WEB-FT-05), with his rulings of 20 Dec 2026. EN: agent draft that follows the FR, awaiting the founder's review.
+# `summary` (« En bref »): the FR is approved by the founder (20 Dec 2026); the EN follows it.
+slug: pronocdm
+kind: product
+order: 3
+draft: false
+liveUrl: https://pronocdm.vercel.app
+fr:
+  title: PronoCDM — pronostics entre potes
+  summary: >-
+    PronoCDM est une application de pronostics entre amis pour la Coupe du monde 2026 : on rejoint un groupe sans créer de compte, les pronostics se ferment au coup d'envoi et les points se calculent seuls. Elle est en ligne depuis le 10 juin 2026.
+  problem: |
+    Pour la Coupe du monde 2026, nous voulions un concours de pronostics entre amis.
+
+    L'application grand public que tout le monde utilisait affiche de la publicité et impose un compte. Des collègues s'en plaignaient, sans pour autant la quitter.
+
+    Il fallait une application simple : on rejoint un groupe sans créer de compte ; les pronostics se ferment au coup d'envoi ; les points se calculent seuls.
+  built: |
+    PronoCDM est une application web en français, conçue d'abord pour le téléphone.
+
+    On crée un groupe, ou on le rejoint, avec un pseudo et un code à quatre chiffres, sans compte.
+
+    Chaque match est une carte dans un fil. On règle le score avec des boutons + et −, le pronostic s'enregistre seul.
+
+    Un pronostic reste modifiable jusqu'au coup d'envoi. Ensuite, le serveur le refuse.
+
+    Le classement donne 3 points pour un score exact, 1 point pour le bon résultat.
+
+    Un second classement, « Depuis mon arrivée », compare les joueurs arrivés en cours de tournoi sur les seuls matchs qu'ils pouvaient jouer. Il a été ajouté à la demande d'un joueur.
+
+    Le partage envoie un lien qui pré-remplit le code du groupe.
+
+    Un compte par e-mail reste facultatif. Il sert à retrouver ses pronostics sur un autre appareil.
+
+    Les 104 matchs et leurs résultats viennent d'openfootball, une base publique. Une tâche planifiée les importe chaque jour à 8 h UTC.
+
+    Le code suit une architecture hexagonale : les règles (délai, points, codes) ne dépendent ni de la base, ni de l'interface. Elles s'exécutent côté serveur. Environ 250 tests unitaires et 11 tests de bout en bout les couvrent.
+  production: |
+    La version 1 est en ligne depuis le 10 juin 2026, la veille du premier match. Des collègues l'essayaient depuis le 4 juin.
+
+    Pendant la Coupe du monde : 5 groupes, 13 joueurs dont 3 profils du fondateur, 297 pronostics. Les 104 résultats ont été importés automatiquement. Six semaines sans incident ni intervention manuelle.
+
+    Depuis septembre 2026 : une sonde externe interroge l'API toutes les 5 minutes et alerte par e-mail ; la base est sauvegardée chaque semaine, avec une restauration testée ; un contrôle de fumée, lancé à la main, vérifie l'API après un déploiement.
+  stack:
+    - TypeScript
+    - Vue 3 (Pinia, vue-router)
+    - Vite
+    - Turso (libSQL)
+    - Vercel (fonctions serverless, Cron)
+    - Supabase Auth (code par e-mail)
+    - openfootball (données des matchs)
+    - Vitest
+    - Playwright
+    - Bitbucket Pipelines
+  role: |
+    PronoCDM est un produit de GambeTech, construit d'abord pour le cercle du fondateur.
+
+    GambeTech a tout tenu : cadrage, architecture, développement, mise en ligne et exploitation.
+
+    Un groupe familial a joué toute la Coupe du monde. Des collègues ont essayé l'application. Leurs retours ont orienté les évolutions.
+
+    Du 3 juin au 13 septembre 2026, le travail représente 221 commits et 29 pull requests fusionnées. Le fondateur a relu et fusionné chacune d'elles.
+  ai: |
+    Le code a été écrit en grande partie avec Claude Code : 177 des 221 commits l'ont pour co-auteur.
+
+    Chaque fonctionnalité a suivi le même chemin : spécification discutée avec le fondateur, plan, tests écrits d'abord, puis exécution par l'agent.
+
+    En septembre, deux tâches (PR #27 et #28) ont été menées par l'orchestrateur maison de GambeTech, des agents autonomes dans un bac à sable.
+
+    Le produit n'utilise pas d'IA : points et classements sont des règles écrites dans le code. Les choix produit et les fusions sont restés humains.
+en:
+  title: PronoCDM — predictions between friends
+  summary: >-
+    PronoCDM is a prediction application between friends for the 2026 World Cup: you join a group without creating an account, predictions close at kick-off and points are calculated automatically. It has been online since 10 June 2026.
+  problem: |
+    For the 2026 World Cup, we wanted a prediction contest between friends.
+
+    The mainstream application everyone used shows advertising and requires an account. Colleagues complained about it, without leaving it.
+
+    A simple application was needed: you join a group without creating an account; predictions close at kick-off; points are calculated automatically.
+  built: |
+    PronoCDM is a web application in French, designed for the phone first.
+
+    You create a group, or join one, with a nickname and a four-digit code, without an account.
+
+    Each match is a card in a feed. You set the score with + and − buttons, and the prediction is saved automatically.
+
+    A prediction can be changed until kick-off. After that, the server refuses it.
+
+    The ranking gives 3 points for an exact score, 1 point for the right result.
+
+    A second ranking, "Depuis mon arrivée" ("since I joined"), compares players who joined during the tournament on only the matches they could play. It was added at a player's request.
+
+    Sharing sends a link that pre-fills the group code.
+
+    An e-mail account remains optional. It is used to find your predictions on another device.
+
+    The 104 matches and their results come from openfootball, a public database. A scheduled job imports them every day at 8:00 UTC.
+
+    The code follows a hexagonal architecture: the rules (deadline, points, codes) depend neither on the database nor on the interface. They run on the server. About 250 unit tests and 11 end-to-end tests cover them.
+  production: |
+    Version 1 has been online since 10 June 2026, the day before the first match. Colleagues had been trying it since 4 June.
+
+    During the World Cup: 5 groups, 13 players, 3 of them the founder's own profiles, 297 predictions. The 104 results were imported automatically. Six weeks with no incident and no manual intervention.
+
+    Since September 2026: an external probe queries the API every 5 minutes and alerts by e-mail; the database is backed up every week, with a tested restore; a smoke test, run by hand, checks the API after a deployment.
+  stack:
+    - TypeScript
+    - Vue 3 (Pinia, vue-router)
+    - Vite
+    - Turso (libSQL)
+    - Vercel (serverless functions, Cron)
+    - Supabase Auth (e-mail code)
+    - openfootball (match data)
+    - Vitest
+    - Playwright
+    - Bitbucket Pipelines
+  role: |
+    PronoCDM is a GambeTech product, built first for the founder's circle.
+
+    GambeTech handled everything: framing, architecture, development, going live and operations.
+
+    A family group played the whole World Cup. Colleagues tried the application. Their feedback guided the changes.
+
+    From 3 June to 13 September 2026, the work amounts to 221 commits and 29 merged pull requests. The founder reviewed and merged each of them.
+  ai: |
+    The code was largely written with Claude Code: 177 of the 221 commits have it as co-author.
+
+    Each feature followed the same path: a specification discussed with the founder, a plan, tests written first, then execution by the agent.
+
+    In September, two tasks (PR #27 and #28) were carried out by GambeTech's in-house orchestrator, autonomous agents in a sandbox.
+
+    The product does not use AI: points and rankings are rules written in the code. Product choices and merges stayed human.

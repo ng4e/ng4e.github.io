@@ -1,7 +1,6 @@
 ---
 import MobileMenu from "../ui/MobileMenu.tsx";
-import { t, getPagePath, type Locale } from "../../i18n/translations";
-import { getRelativeLocaleUrl } from "astro:i18n";
+import { t, alternatePath, type Locale } from "../../i18n/translations";
 
 interface Props {
     locale?: Locale;
@@ -13,23 +12,22 @@ const isLanding = pathname === "/" || pathname === "/en" || pathname === "/en/";
 const prefix = locale === "en" ? "/en" : "";
 
 const navLinks = [
-    { label: t("nav.expertises", locale), href: isLanding ? `${prefix}/#competences` : `${prefix}/expertises` },
-    { label: t("nav.products", locale), href: isLanding ? `${prefix}/#produits` : `${prefix}/products` },
-    { label: t("nav.experiences", locale), href: isLanding ? `${prefix}/#chiffres` : `${prefix}/experiences` },
+    { label: t("nav.work", locale), href: isLanding ? `${prefix}/#realisations` : `${prefix}/products` },
+    { label: t("nav.experiences", locale), href: `${prefix}/experiences` },
     { label: t("nav.blog", locale), href: isLanding ? `${prefix}/#blog` : `${prefix}/blog` },
 ];
 
-const pagePath = getPagePath(pathname);
-const frUrl = getRelativeLocaleUrl("fr", pagePath);
-const enUrl = getRelativeLocaleUrl("en", pagePath);
+const frUrl = alternatePath(pathname, "fr");
+const enUrl = alternatePath(pathname, "en");
 ---
 
 <nav id="navbar" class:list={["fixed top-0 w-full z-50 transition-all duration-300", !isLanding && "scrolled"]}>
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        <a href={prefix || "/"} class="text-2xl font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded">
+    <div class="page-col h-16 flex items-center">
+        <a href={prefix || "/"} data-nav-logo class="text-2xl font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded">
             <span class="nav-logo text-white transition-colors duration-300">Gt</span>
         </a>
-        <div class="hidden md:flex items-center gap-8">
+        {/* Links, then FR/EN last: its right edge is the column's right edge. */}
+        <div class="hidden md:flex items-center gap-8 ml-auto">
             {navLinks.map(link => (
                 <a
                     href={link.href}
@@ -43,12 +41,14 @@ const enUrl = getRelativeLocaleUrl("en", pagePath);
                 </a>
             ))}
         </div>
-        <div class="hidden md:flex items-center gap-1 ml-4 text-sm font-semibold">
-            <a href={frUrl} aria-label={locale === "fr" ? "Francais (langue actuelle)" : "Francais"} class:list={["transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded", locale === "fr" ? "text-white" : "text-white/50 hover:text-white"]}>FR</a>
+        <div data-lang-switch class="hidden md:flex items-center gap-1 ml-8 text-sm font-semibold">
+            <a href={frUrl} aria-label={locale === "fr" ? "Francais (langue actuelle)" : "Francais"} class:list={["transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded", locale === "fr" ? "text-white" : "text-white/70 hover:text-white"]}>FR</a>
             <span class="text-white/30">|</span>
-            <a href={enUrl} aria-label={locale === "en" ? "English (current language)" : "English"} class:list={["transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded", locale === "en" ? "text-white" : "text-white/50 hover:text-white"]}>EN</a>
+            <a href={enUrl} aria-label={locale === "en" ? "English (current language)" : "English"} class:list={["transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary rounded", locale === "en" ? "text-white" : "text-white/70 hover:text-white"]}>EN</a>
         </div>
-        <MobileMenu client:media="(max-width: 768px)" links={navLinks} currentLocale={locale} frUrl={frUrl} enUrl={enUrl} />
+        <div class="ml-auto md:hidden">
+            <MobileMenu client:media="(max-width: 768px)" links={navLinks} currentLocale={locale} frUrl={frUrl} enUrl={enUrl} />
+        </div>
     </div>
 </nav>
 
@@ -82,10 +82,21 @@ const enUrl = getRelativeLocaleUrl("en", pagePath);
         }
     }
 
-    /* Scrolled state: solid background, different hover/logo colors */
-    :global(#navbar.scrolled) { background-color: rgba(27, 42, 74, 0.95); backdrop-filter: blur(4px); }
-    :global(#navbar.scrolled) .nav-link:hover { color: var(--color-accent); }
-    :global(#navbar.scrolled) .nav-logo { color: var(--color-accent); }
+    /* Scrolled state: solid background. Logo and hover stay white: accent on primary is 2.5:1.
+       The background and its blur sit on a pseudo-element, not on the nav itself: backdrop-filter
+       on the nav would make it the containing block of the phone menu's fixed overlay, which then
+       opens 64px tall instead of full screen (scripts/check-layout.mjs, group "menu"). */
+    :global(#navbar::before) {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        transition: background-color 300ms;
+    }
+    :global(#navbar.scrolled::before) { background-color: rgba(27, 42, 74, 0.95); backdrop-filter: blur(4px); }
+    @media (prefers-reduced-motion: reduce) {
+        :global(#navbar::before) { transition: none; }
+    }
 </style>
 
 <script is:inline>
@@ -99,18 +110,21 @@ const enUrl = getRelativeLocaleUrl("en", pagePath);
         // On sub-pages (no hero), navbar is always scrolled via server class
         if (!hero) return;
 
-        // Simple scroll listener — toggle dark navbar once scrolled past hero
+        // Transparent at the top of the home; solid as soon as the hero's first content (its line)
+        // reaches the navbar, so neither the line nor the button ever shows behind the logo and the
+        // links (scripts/check-layout.mjs, group "nav-solid").
+        const first = hero.querySelector('h1') || hero;
         const update = () => {
-            const threshold = hero.offsetHeight - 64;
-            nav.classList.toggle('scrolled', window.scrollY > threshold);
+            nav.classList.toggle('scrolled', first.getBoundingClientRect().top < nav.offsetHeight);
         };
+        window.addEventListener('resize', update, { passive: true });
         window.addEventListener('scroll', update, { passive: true });
         update();
 
         // Scroll-spy: highlight nav link for visible section (ANIM-04)
         // D-06: skip on mobile viewports (zero overhead)
         if (window.matchMedia('(min-width: 769px)').matches) {
-            var sectionIds = ['competences', 'produits', 'chiffres', 'blog'];
+            var sectionIds = ['realisations', 'blog'];
             var sections = sectionIds
                 .map(function(id) { return document.getElementById(id); })
                 .filter(Boolean);

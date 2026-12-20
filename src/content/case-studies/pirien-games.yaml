@@ -1,0 +1,111 @@
+# FR: the founder's text (WEB-FT-07), with his rulings of 20 Dec 2026. EN: agent draft that follows the FR, awaiting the founder's review.
+# `summary` (« En bref »): the FR is approved by the founder (20 Dec 2026); the EN follows it.
+slug: pirien-games
+kind: product
+order: 4
+draft: false
+liveUrl: https://games.pirien.com
+fr:
+  title: Pirien Games
+  summary: >-
+    Pirien Games propose huit jeux de mots en bamoun, une langue à tons du Cameroun, pour aider la diaspora à la transmettre aux enfants. Le site est en ligne sur games.pirien.com depuis avril 2026.
+  problem: |
+    Le bamoun (shüpamom) est une langue parlée dans la région de l'Ouest du Cameroun par le peuple Bamoun.
+    Pirien est une association pour la préservation et la transmission de l'héritage culturel bamoun.
+    Elle aide la population expatriée à préserver la langue et à la transmettre aux enfants.
+
+    Le bamoun est une langue à tons : ndáp (maison) et ndàp (fil) ne diffèrent que par le ton. Un Wordle ordinaire compte mal ces mots et confond des sens différents.
+    Les jeux de mots courants ne conviennent pas.
+  built: |
+    Pirien Games est une application web en français, installable sur le téléphone qui propose huit jeux :
+    mots croisés imprimables, recherche de mots, Wordle, Memory, pendu, anagrammes, un défi sur les mots qui ne diffèrent que par le ton, et un quiz audio sur les tons ; d'autres jeux sont à venir.
+    Les jeux puisent dans un dictionnaire de mots répartis en neuf thèmes.
+    Chaque mot a sa forme bamoun complète avec les tons, une forme simplifiée en lettres latines pour les grilles, sa traduction en français et en anglais, et, pour 137 d'entre eux, un enregistrement audio.
+
+    Au-dessus des jeux, un rituel quotidien : une courte scène, un mot à retrouver par le jeu, un message de fin. Chaque défi du jour est écrit à l'avance.
+    Le joueur suit sa série de jours, un classement hebdomadaire, et partage ses résultats par lien sur WhatsApp.
+    Pas d'inscription : un compte anonyme est créé au premier passage.
+
+    Une bibliothèque décrit l'écriture bamoun : sons, tons, règles de début et de fin de mot. Elle valide le dictionnaire.
+
+    Le code compte environ 870 tests automatisés.
+  production: |
+    Le site est en ligne sur games.pirien.com depuis avril 2026 ; le premier joueur enregistré date du 11 avril. Il est hébergé sur Vercel, avec Supabase pour les scores, les séries et les défis.
+
+    Au 13 août 2026, 48 joueurs ont terminé au moins une partie, pour 333 parties. 9 d'entre eux (18,8 %) sont revenus jouer un autre jour.
+    Un joueur correspond à un navigateur, pas à une personne. Sur les 90 jours précédents, 92 visiteurs ont été mesurés, dont 85 % hors du Cameroun, la France en tête (65 %).
+    Le pendu représente 38 % des parties.
+  stack:
+    - TypeScript
+    - Next.js 16 et React 19
+    - Supabase (PostgreSQL, comptes anonymes, stockage audio)
+    - Tailwind CSS 4
+    - Serwist (application installable, hors ligne)
+    - Jest, Testing Library et pgTAP
+    - Vercel
+    - Umami
+    - Bitbucket
+  role: |
+    Pirien est une association créée par le fondateur de GambeTech.
+    GambeTech y tient le rôle de CTO : cadrage du produit, architecture, code, hébergement et mesure de l'usage.
+
+    La linguiste de l'association, Pawou Molu Solange, a apporté les règles de la langue, l'inventaire des sons et des tons, et une grande part du dictionnaire.
+    Elle relit les textes des défis avant publication. Elle a enregistré les mots. L'association porte la diffusion auprès de la communauté.
+  ai: |
+    Le code a été écrit en grande partie avec Claude Code : 66 des 187 commits de 2026 ont Claude pour co-auteur. Chaque fonctionnalité suivait le même chemin : besoin écrit, plan, code, revue par des agents.
+
+    NotebookLM a servi pour deux contenus : extraire les mots du dictionnaire de la thèse de Pawou Molu Solange et du livre « Parlons bamoun » ; rédiger les textes des défis à partir de la scène et du mot choisis par la linguiste, qui a relu chaque texte.
+
+    Le produit n'utilise pas d'IA ; les voix sont humaines. Les choix sur la langue restent à la linguiste.
+en:
+  title: Pirien Games
+  summary: >-
+    Pirien Games offers eight word games in Bamoun, a tonal language of Cameroon, to help the diaspora pass it on to children. The site has been online at games.pirien.com since April 2026.
+  problem: |
+    Bamoun (shüpamom) is a language spoken in the West region of Cameroon by the Bamoun people.
+    Pirien is an association for the preservation and transmission of the Bamoun cultural heritage.
+    It helps the expatriate population preserve the language and pass it on to children.
+
+    Bamoun is a tonal language: ndáp (house) and ndàp (thread) differ only by their tone. An ordinary Wordle counts these words wrongly and confuses different meanings.
+    Common word games are not suitable.
+  built: |
+    Pirien Games is a web application in French, installable on the phone, that offers eight games:
+    printable crosswords, word search, Wordle, Memory, hangman, anagrams, a challenge on words that differ only by their tone, and an audio quiz on tones; more games are to come.
+    The games draw on a dictionary of words split into nine themes.
+    Each word has its full Bamoun form with tones, a simplified form in Latin letters for the grids, its translation into French and English, and, for 137 of them, an audio recording.
+
+    On top of the games, a daily ritual: a short scene, a word to find through the game, a closing message. Each daily challenge is written in advance.
+    The player follows their daily streak, a weekly leaderboard, and shares their results by link on WhatsApp.
+    No sign-up: an anonymous account is created on the first visit.
+
+    A library describes Bamoun writing: sounds, tones, rules for the start and end of a word. It validates the dictionary.
+
+    The code has about 870 automated tests.
+  production: |
+    The site has been online at games.pirien.com since April 2026; the first registered player dates from 11 April. It is hosted on Vercel, with Supabase for scores, streaks and challenges.
+
+    As of 13 August 2026, 48 players had finished at least one game, for 333 games. 9 of them (18.8%) came back to play on another day.
+    A player corresponds to a browser, not to a person. Over the previous 90 days, 92 visitors were measured, 85% of them outside Cameroon, with France first (65%).
+    Hangman accounts for 38% of games.
+  stack:
+    - TypeScript
+    - Next.js 16 and React 19
+    - Supabase (PostgreSQL, anonymous accounts, audio storage)
+    - Tailwind CSS 4
+    - Serwist (installable app, offline)
+    - Jest, Testing Library and pgTAP
+    - Vercel
+    - Umami
+    - Bitbucket
+  role: |
+    Pirien is an association created by the founder of GambeTech.
+    GambeTech acts as its CTO: product framing, architecture, code, hosting and usage measurement.
+
+    The association's linguist, Pawou Molu Solange, brought the rules of the language, the inventory of sounds and tones, and a large part of the dictionary.
+    She proofreads the challenge texts before publication. She recorded the words. The association handles outreach to the community.
+  ai: |
+    The code was largely written with Claude Code: 66 of the 187 commits of 2026 have Claude as co-author. Each feature followed the same path: written need, plan, code, review by agents.
+
+    NotebookLM was used for two kinds of content: extracting the words of the dictionary from Pawou Molu Solange's thesis and from the book “Parlons bamoun”; writing the challenge texts from the scene and the word chosen by the linguist, who proofread each text.
+
+    The product does not use AI; the voices are human. Choices about the language remain with the linguist.

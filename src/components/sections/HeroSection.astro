@@ -1,5 +1,6 @@
 ---
 import Button from "../ui/Button.astro";
+import { LINKEDIN_URL } from "../../consts";
 import { t, type Locale } from "../../i18n/translations";
 
 interface Props {
@@ -7,21 +8,71 @@ interface Props {
 }
 
 const { locale = "fr" } = Astro.props;
-const prefix = locale === "en" ? "/en" : "";
+const terms = t("hero.statement", locale).split(" - ");
+// The font size that makes the line span the column's content box, per language. Measured in
+// Inter 600: the French line is 32.248em wide, the English 26.152em. This is what the page paints
+// first and all it has without JavaScript; the script below then measures the line as drawn and
+// sets the exact factor, so a fallback font or new copy still ends on the column's edge.
+const HERO_FIT = { fr: "3.1cqw", en: "3.82cqw" } as const;
 ---
 
-<section id="hero" class="relative min-h-screen flex items-center justify-center">
-  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 40%, #243758 0%, #1B2A4A 70%);">
-    <slot name="background" />
-  </div>
-  <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-    <h1 class="text-4xl md:text-8xl font-bold uppercase tracking-widest mb-6">GAMBETECH</h1>
-    <p class="text-xl md:text-2xl font-semibold mb-6">{t("hero.tagline", locale)}</p>
-    <p class="text-base md:text-lg text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">{t("hero.description", locale)}</p>
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-      <Button variant="primary" href={`${prefix}/#produits`}>{t("hero.cta.products", locale)}</Button>
-      <Button variant="ghost" href={`${prefix}/#competences`} class="border-white text-white hover:bg-white/10">{t("hero.cta.expertises", locale)}</Button>
+<section id="hero" class="relative">
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 40%, #243758 0%, #1B2A4A 70%);"></div>
+  <div class="relative z-10 page-col text-white pt-30 pb-14">
+    <div class="hero-fit">
+      {/* One nowrap span per term, the separator at its end: a phone never starts a line with " - ". */}
+      <h1 class="font-semibold mb-6" style={`--hero-fit: ${HERO_FIT[locale]}`}>
+        {terms.map((term, i) => (
+          <Fragment><span data-hero-term class="whitespace-nowrap">{i < terms.length - 1 ? `${term} -` : term}</span>{i < terms.length - 1 ? " " : ""}</Fragment>
+        ))}
+      </h1>
     </div>
+    {/* Keep this link: rule C2 needs a LinkedIn link inside <main> on both homes. */}
+    <Button variant="ghost" size="small" href={LINKEDIN_URL} data-umami-event="contact-linkedin" data-umami-event-placement="home" class="border-white text-white hover:bg-white/10">{t("hero.contact", locale)}</Button>
   </div>
   <div id="nav-sentinel" class="absolute bottom-0 h-0" aria-hidden="true"></div>
 </section>
+
+<script is:inline>
+  // Fit the hero line to the column whatever font draws it. The line's width in em is its drawn
+  // width over its font size; the size that makes it as wide as the container is 100 / that, in
+  // cqw. Only from 48rem up, where the line is one nowrap line (below, it wraps and is not fitted).
+  (() => {
+    const h1 = document.querySelector("#hero h1");
+    if (!h1) return;
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const fit = () => {
+      if (!wide.matches) return;
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      const width = range.getBoundingClientRect().width;
+      const size = parseFloat(getComputedStyle(h1).fontSize);
+      if (width > 0 && size > 0) h1.style.setProperty("--hero-fit", `${((100 * size) / width).toFixed(4)}cqw`);
+    };
+    fit();
+    wide.addEventListener("change", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+</script>
+
+<style>
+  /* Without JavaScript a fallback font can be wider than Inter: never let the line scroll the page sideways. */
+  #hero {
+    overflow-x: clip;
+  }
+  .hero-fit {
+    container-type: inline-size;
+  }
+  h1 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  /* From 48rem up: exactly one line, as wide as the column. */
+  @media (min-width: 48rem) {
+    h1 {
+      white-space: nowrap;
+      font-size: var(--hero-fit);
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+{
+  "id": "monext-2025",
+  "key": 0,
+  "duration": "Août 2025 - Aujourd'hui",
+  "company": "S2I Méditerranée",
+  "client": "Monext",
+  "mission": "Référent Technique",
+  "context": "Monext devient établissement de paiement et développe un core système bancaire. Monext crée aussi une équipe dédiée à la maintenance corrective et évolutive pour son client BNPPF, notamment les paiements en plusieurs fois de Cetelem et les services de paiement de ses marques Floa et BNPPF. Monext veut introduire le développement agentique dans son processus de delivery.",
+  "role": "Référent Technique de l'équipe MCO, une équipe de 8 constituée de PO, MOA et développeurs",
+  "tasks": [
+    "Pour l'établissement bancaire : conception et développement, dans le module compte, des virements WERO entrants et sortants",
+    "Conception et développement du module de notification à destination des partenaires",
+    "Pour la mise en place du développement agentique : participation au pilote IA"
+  ],
+  "technologies": [
+    "stacks: Postgres, Message Oriented Middleware Interne, Java 8, Spring boot 2.x, Spring framework 4.x",
+    "Continous Delivery: Git, Gitlab CI, Jenkins, Sonatype Nexus",
+    "cloud provider: On premises",
+    "collaboration: Atlassian: Jira - Confluence, Teams"
+  ],
+  "results": [
+    "Mise en production des modules de paiement WERO, Virements Entrants et Sortants, litiges",
+    "Mise en production du module de notifications"
+  ]
+}
