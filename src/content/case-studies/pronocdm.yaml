@@ -1,5 +1,5 @@
-# FR: the founder's text (WEB-FT-05). EN: agent draft, awaiting the founder's review.
-# `summary` (« En bref », FR and EN): agent draft of 20 Dec 2026 from the text below, no added claim; awaiting the founder's review.
+# FR: the founder's text (WEB-FT-05), with his rulings of 20 Dec 2026. EN: agent draft that follows the FR, awaiting the founder's review.
+# `summary` (« En bref »): the FR is approved by the founder (20 Dec 2026); the EN follows it.
 slug: pronocdm
 kind: product
 order: 3
@@ -8,9 +8,9 @@ liveUrl: https://pronocdm.vercel.app
 fr:
   title: PronoCDM — pronostics entre potes
   summary: >-
-    PronoCDM est une application de pronostics pour la Coupe du monde 2026 : on rejoint un groupe sans créer de compte, les pronostics se ferment au coup d'envoi et les points se calculent seuls. Elle est en ligne depuis le 10 juin 2026.
+    PronoCDM est une application de pronostics entre amis pour la Coupe du monde 2026 : on rejoint un groupe sans créer de compte, les pronostics se ferment au coup d'envoi et les points se calculent seuls. Elle est en ligne depuis le 10 juin 2026.
   problem: |
-    Pour la Coupe du monde 2026, nous voulions un concours de pronostics interne.
+    Pour la Coupe du monde 2026, nous voulions un concours de pronostics entre amis.
 
     L'application grand public que tout le monde utilisait affiche de la publicité et impose un compte. Des collègues s'en plaignaient, sans pour autant la quitter.
 
@@ -36,9 +36,9 @@ fr:
 
     Le code suit une architecture hexagonale : les règles (délai, points, codes) ne dépendent ni de la base, ni de l'interface. Elles s'exécutent côté serveur. Environ 250 tests unitaires et 11 tests de bout en bout les couvrent.
   production: |
-    L'application est en ligne depuis le 10 juin 2026, la veille du premier match.
+    La version 1 est en ligne depuis le 10 juin 2026, la veille du premier match. Des collègues l'essayaient depuis le 4 juin.
 
-    Pendant la Coupe du monde : 5 groupes, 13 comptes joueurs dont 3 du fondateur, 297 pronostics. Les 104 résultats ont été importés automatiquement. Six semaines sans incident ni intervention manuelle.
+    Pendant la Coupe du monde : 5 groupes, 13 joueurs dont 3 profils du fondateur, 297 pronostics. Les 104 résultats ont été importés automatiquement. Six semaines sans incident ni intervention manuelle.
 
     Depuis septembre 2026 : une sonde externe interroge l'API toutes les 5 minutes et alerte par e-mail ; la base est sauvegardée chaque semaine, avec une restauration testée ; un contrôle de fumée, lancé à la main, vérifie l'API après un déploiement.
   stack:
@@ -71,9 +71,9 @@ fr:
 en:
   title: PronoCDM — predictions between friends
   summary: >-
-    PronoCDM is a prediction application for the 2026 World Cup: you join a group without creating an account, predictions close at kick-off and points are calculated automatically. It has been online since 10 June 2026.
+    PronoCDM is a prediction application between friends for the 2026 World Cup: you join a group without creating an account, predictions close at kick-off and points are calculated automatically. It has been online since 10 June 2026.
   problem: |
-    For the 2026 World Cup, we wanted an internal prediction contest.
+    For the 2026 World Cup, we wanted a prediction contest between friends.
 
     The mainstream application everyone used shows advertising and requires an account. Colleagues complained about it, without leaving it.
 
@@ -99,9 +99,9 @@ en:
 
     The code follows a hexagonal architecture: the rules (deadline, points, codes) depend neither on the database nor on the interface. They run on the server. About 250 unit tests and 11 end-to-end tests cover them.
   production: |
-    The application has been online since 10 June 2026, the day before the first match.
+    Version 1 has been online since 10 June 2026, the day before the first match. Colleagues had been trying it since 4 June.
 
-    During the World Cup: 5 groups, 13 player accounts, 3 of them the founder's, 297 predictions. The 104 results were imported automatically. Six weeks with no incident and no manual intervention.
+    During the World Cup: 5 groups, 13 players, 3 of them the founder's own profiles, 297 predictions. The 104 results were imported automatically. Six weeks with no incident and no manual intervention.
 
     Since September 2026: an external probe queries the API every 5 minutes and alerts by e-mail; the database is backed up every week, with a tested restore; a smoke test, run by hand, checks the API after a deployment.
   stack:

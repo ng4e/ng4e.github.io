@@ -138,8 +138,9 @@ the stack stays on the case-study page; rule C16). Live links appear only on cas
 `open-product` place per product. The hard-coded array goes, and so do the French `requirements`/`architecture`
 strings and the keys `productsPage.requirements`, `productsPage.architecture` and
 `productsPage.siteWeb`. All page text comes from `translations.ts`, so the EN page is fully in English.
-When there are no published products, the page shows one sentence (`productsPage.empty`). NMT, Sportifs
-Prometteurs and Pirien leave the index until their case studies publish. Owner: WEB-IMPL-05.
+When there are no published products, the page shows one sentence (`productsPage.empty`). A product
+stays out of the index until its case study publishes: since 20 Dec 2026 only NMT is still out
+(Sportifs Prometteurs, PronoCDM and Pirien Games are published). Owner: WEB-IMPL-05.
 
 ## 4. Home outline (FR `/`, EN `/en/`)
 

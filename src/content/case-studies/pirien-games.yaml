@@ -1,5 +1,5 @@
-# FR: the founder's text (WEB-FT-07). EN: agent draft, awaiting the founder's review.
-# `summary` (« En bref », FR and EN): agent draft of 20 Dec 2026 from the text below, no added claim; awaiting the founder's review.
+# FR: the founder's text (WEB-FT-07), with his rulings of 20 Dec 2026. EN: agent draft that follows the FR, awaiting the founder's review.
+# `summary` (« En bref »): the FR is approved by the founder (20 Dec 2026); the EN follows it.
 slug: pirien-games
 kind: product
 order: 4
@@ -8,7 +8,7 @@ liveUrl: https://games.pirien.com
 fr:
   title: Pirien Games
   summary: >-
-    Pirien Games propose huit jeux de mots en bamoun, une langue à tons du Cameroun, pour aider la diaspora à la transmettre aux enfants. Le site est en ligne sur games.pirien.com depuis avril 2026. GambeTech y tient le rôle de CTO pour l'association Pirien.
+    Pirien Games propose huit jeux de mots en bamoun, une langue à tons du Cameroun, pour aider la diaspora à la transmettre aux enfants. Le site est en ligne sur games.pirien.com depuis avril 2026.
   problem: |
     Le bamoun (shüpamom) est une langue parlée dans la région de l'Ouest du Cameroun par le peuple Bamoun.
     Pirien est une association pour la préservation et la transmission de l'héritage culturel bamoun.
@@ -22,7 +22,7 @@ fr:
     Les jeux puisent dans un dictionnaire de mots répartis en neuf thèmes.
     Chaque mot a sa forme bamoun complète avec les tons, une forme simplifiée en lettres latines pour les grilles, sa traduction en français et en anglais, et, pour 137 d'entre eux, un enregistrement audio.
 
-    Au-dessus des jeux, un rituel quotidien : une courte scène, un mot à retrouver par le jeu, un message de fin. Des défis sont écrits.
+    Au-dessus des jeux, un rituel quotidien : une courte scène, un mot à retrouver par le jeu, un message de fin. Chaque défi du jour est écrit à l'avance.
     Le joueur suit sa série de jours, un classement hebdomadaire, et partage ses résultats par lien sur WhatsApp.
     Pas d'inscription : un compte anonyme est créé au premier passage.
 
@@ -60,7 +60,7 @@ fr:
 en:
   title: Pirien Games
   summary: >-
-    Pirien Games offers eight word games in Bamoun, a tonal language of Cameroon, to help the diaspora pass it on to children. The site has been online at games.pirien.com since April 2026. GambeTech acts as CTO for the Pirien association.
+    Pirien Games offers eight word games in Bamoun, a tonal language of Cameroon, to help the diaspora pass it on to children. The site has been online at games.pirien.com since April 2026.
   problem: |
     Bamoun (shüpamom) is a language spoken in the West region of Cameroon by the Bamoun people.
     Pirien is an association for the preservation and transmission of the Bamoun cultural heritage.
@@ -74,7 +74,7 @@ en:
     The games draw on a dictionary of words split into nine themes.
     Each word has its full Bamoun form with tones, a simplified form in Latin letters for the grids, its translation into French and English, and, for 137 of them, an audio recording.
 
-    On top of the games, a daily ritual: a short scene, a word to find through the game, a closing message. Challenges are written.
+    On top of the games, a daily ritual: a short scene, a word to find through the game, a closing message. Each daily challenge is written in advance.
     The player follows their daily streak, a weekly leaderboard, and shares their results by link on WhatsApp.
     No sign-up: an anonymous account is created on the first visit.
 
