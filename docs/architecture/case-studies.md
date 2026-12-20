@@ -65,8 +65,9 @@ list and both product indexes. No other file calls
 `getCollection("caseStudies")`. Result: a draft appears under `npm run dev` for the founder and never
 in `npm run build`. Pages that are not built are absent from the sitemap too. The founder's local
 review (`npm run build && npm run preview`) therefore shows exactly what will ship.
-WEB-IMPL-01 ships one fixture, `src/content/case-studies/exemple.yaml`, with `draft: true`. It stays
-in the repo so the draft rule is always exercised (rule C7).
+No fixture ships any more: the draft fixture `exemple.yaml` was removed on 20 Dec 2026 at the
+founder's request. The draft rule itself is unchanged: a case study with `draft: true` shows under
+`npm run dev` and is never built (rule C7).
 
 Example entry (shape only; the founder writes the words):
 
@@ -245,7 +246,7 @@ regexes and string search. Every rule names itself and the offending file on fai
 | C4 | JSON-LD `sameAs` on `/` and `/en/` equals exactly the LinkedIn and GitHub URLs of §5 | FR-07 | WEB-IMPL-04 |
 | C5 | On each product case-study page other than `nmt`, exactly one `a[data-live-link]` exists, with an `http(s)` href and `data-umami-event="open-product"`; any `data-live-link` anywhere carries that event. Each live href answers 2xx/3xx (HEAD, then GET; 10 s timeout; one retry) | FR-06 | day one |
 | C6 | For each slug in `published.json`, both `/realisations/<slug>/` and `/en/work/<slug>/` exist | fixed URLs | day one |
-| C7 | Every directory under `dist/realisations/` and `dist/en/work/` is a slug from the §2 list, has its FR/EN twin, and its page's `<link rel="canonical">` matches its path. This also keeps the draft fixture `exemple` out of the build | FR-02, fixed URLs | day one |
+| C7 | Every directory under `dist/realisations/` and `dist/en/work/` is a slug from the §2 list, has its FR/EN twin, and its page's `<link rel="canonical">` matches its path. This also keeps any draft case study out of the build | FR-02, fixed URLs | day one |
 | C8 | No link's text (tags stripped, trimmed, case-insensitive) is only "read more" or "lire la suite" | FR-10 | WEB-IMPL-03 |
 | C10 | Both legal pages contain `EURL`, the SIRET `88235054900029` (after removing whitespace), `RCS Paris`, `Croix Nivert`, `Samuel Ngambeket Molu`, `alareni@gambetech.com` and `GitHub`; neither contains `5333904X01` | FR-10 | WEB-IMPL-05 |
 | C11 | `/experiences` pages contain no "À compléter" and no two missions with identical dates | FR-04 | WEB-IMPL-11 |
