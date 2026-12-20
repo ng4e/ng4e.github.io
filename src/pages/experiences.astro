@@ -45,18 +45,14 @@ const expertises = ["vision", "project", "fullstack", "agile", "tech"].map((id) 
 
     <section id="references" class="pt-12 scroll-mt-20">
       <h2 class="text-2xl font-semibold text-primary mb-5">{t("experiencesPage.header", locale)}</h2>
+      <ul id="clients" aria-label={t("expertises.clients.title", locale)} class="flex flex-wrap items-center gap-x-10 gap-y-6 mb-5">
+        {companies.map((c) => (
+          <li><img src={c.logo} alt={c.name} loading="lazy" class="h-10 w-32 object-contain grayscale opacity-60" /></li>
+        ))}
+      </ul>
       <ul class="rule-list">
         {projects.map((project) => (
           <li><MissionRow project={project.data} locale={locale} detail /></li>
-        ))}
-      </ul>
-    </section>
-
-    <section id="clients" class="pt-12 scroll-mt-20">
-      <h2 class="text-2xl font-semibold text-primary mb-5">{t("expertises.clients.title", locale)}</h2>
-      <ul class="flex flex-wrap items-center gap-x-10 gap-y-6">
-        {companies.map((c) => (
-          <li><img src={c.logo} alt={c.name} loading="lazy" class="h-10 w-32 object-contain grayscale opacity-60" /></li>
         ))}
       </ul>
     </section>
