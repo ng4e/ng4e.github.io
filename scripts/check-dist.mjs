@@ -443,7 +443,7 @@ const rules = [
   {
     id: "C17",
     enabled: true, // centred-layout plan, Task 4
-    title: "merged experiences page: expertises, references, clients; folded mission detail",
+    title: "merged experiences page: expertises, references; client logos under the references heading, before the missions; folded mission detail",
     run() {
       for (const path of EXPERIENCES) {
         const p = byPath.get(path);
@@ -455,7 +455,7 @@ const rules = [
         if (!heading || tabTitle !== heading)
           fail("C17", p.file, `<title> "${tabTitle}" is not the page heading "${heading}"`);
         if (!inOrder(main, ["expertises", "references", "clients"]))
-          fail("C17", p.file, "ids expertises, references, clients are not in <main> in that order");
+          fail("C17", p.file, "ids expertises, references, clients (inside references) are not in <main> in that order");
         const all = tags(main);
         if (!all.some((t) => t.attrs.has("data-expertise"))) fail("C17", p.file, "no [data-expertise]");
         if (/<svg\b/i.test(main)) fail("C17", p.file, "<svg> in <main>");
@@ -469,7 +469,11 @@ const rules = [
           if (langOf(p.html) !== "fr" && m.attrs.get("lang") !== "fr")
             fail("C17", p.file, `mission ${m.attrs.get("data-mission")} has no lang="fr"`);
         }
-        const clients = element(main, "section", (a) => a.get("id") === "clients")?.inner ?? "";
+        const clientsAt = all.findIndex((t) => t.attrs.get("id") === "clients");
+        const firstMissionAt = all.findIndex((t) => t.attrs.has("data-mission"));
+        if (clientsAt < 0 || (firstMissionAt >= 0 && clientsAt > firstMissionAt))
+          fail("C17", p.file, "#clients (the logos) is not before the first mission");
+        const clients = element(main, "ul", (a) => a.get("id") === "clients")?.inner ?? "";
         const imgs = tags(clients).filter((t) => t.name === "img");
         if (imgs.length === 0) fail("C17", p.file, "#clients has no <img>");
         for (const i of imgs) if (!i.attrs.get("alt")?.trim()) fail("C17", p.file, `logo ${i.attrs.get("src")} has no alt`);
