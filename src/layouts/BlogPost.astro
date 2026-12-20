@@ -25,3 +25,18 @@ const resolvedLocale = locale ?? (Astro.currentLocale as Locale) ?? "fr";
   </article>
   </div>
 </BaseLayout>
+
+<style>
+  /* The standard blog picture: a centred 3:4 frame. Posts carry no size. */
+  article :global(img) {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    margin: 1.5rem auto;
+    border-radius: 0.25rem;
+  }
+</style>

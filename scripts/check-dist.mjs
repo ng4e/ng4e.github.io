@@ -1,4 +1,4 @@
-// Checks on the built site (docs/architecture/case-studies.md §7, rules C1–C18; C9 and C13 went
+// Checks on the built site (docs/architecture/case-studies.md §7, rules C1–C19; C9 and C13 went
 // with the home metrics band they read).
 // Node only, no dependency: walks <dir>/**/*.html and reads it with regexes and string search.
 //
@@ -499,6 +499,31 @@ const rules = [
       const sitemap = join(dir, "sitemap-0.xml");
       if (!existsSync(sitemap)) fail("C18", "sitemap-0.xml", "missing");
       else if (/expertises/.test(readFileSync(sitemap, "utf8"))) fail("C18", "sitemap-0.xml", "lists an expertises URL");
+    },
+  },
+  {
+    id: "C19",
+    enabled: true, // WEB-IMPL-26
+    title: "blog post pictures: alt, lazy loading, width, height, weight",
+    run() {
+      const posts = pages.filter((p) => /^\/(?:en\/)?blog\/[^/]+\/$/.test(p.path));
+      if (posts.length === 0) fail("C19", "/blog/", "no blog post page");
+      for (const p of posts) {
+        const article = element(p.html, "article")?.inner;
+        if (article === undefined) { fail("C19", p.file, "no <article>"); continue; }
+        for (const i of tags(article).filter((t) => t.name === "img")) {
+          const src = i.attrs.get("src") ?? "";
+          const where = `${p.path} img ${src || "(no src)"}`;
+          if (!i.attrs.get("alt")?.trim()) fail("C19", p.file, `${where}: no alt`);
+          if (i.attrs.get("loading") !== "lazy") fail("C19", p.file, `${where}: loading is not lazy`);
+          if (!i.attrs.has("width") || !i.attrs.has("height")) fail("C19", p.file, `${where}: no width or height`);
+          if (!src.startsWith("/")) { fail("C19", p.file, `${where}: not a built file`); continue; }
+          const file = join(dir, src.split(/[?#]/)[0]);
+          if (!existsSync(file)) { fail("C19", p.file, `${where}: file missing`); continue; }
+          const size = statSync(file).size;
+          if (size > 200_000) fail("C19", p.file, `${where}: ${size} bytes, over 200,000`);
+        }
+      }
     },
   },
 ];

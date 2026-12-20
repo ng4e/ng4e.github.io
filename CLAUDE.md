@@ -38,7 +38,7 @@ Gambetech.com — the professional website for GambeTech, a software publisher (
 
 Two type-safe collections defined in `src/content.config.ts` with Zod schemas:
 
-- **blog/** — Markdown/MDX posts. Schema: `title`, `description`, `pubDate`, `updatedDate?`, `heroImage?`, `author?`, `lang?` (fr/en), `tags?[]`. Dynamic routing via `src/pages/blog/[...slug].astro`.
+- **blog/** — Markdown/MDX posts. Schema: `title`, `description`, `pubDate`, `updatedDate?`, `heroImage?`, `author?`, `lang?` (fr/en), `tags?[]`. Dynamic routing via `src/pages/blog/[...slug].astro`. To put a picture in a post, make the post `.mdx`, put the file in `src/assets/blog/`, import it and use `<Image src={…} alt="…" width={768} height={1024} format="webp" />` (from `astro:assets`), wrapped in an `<a … target="_blank" rel="noopener noreferrer">` if it links. `BlogPost.astro` gives every post picture the centred 3:4 frame (max 24rem), so a post never sets a size; check-dist C19 checks alt, lazy loading, width/height and weight (≤ 200,000 bytes).
 - **projects/** — JSON files describing professional project references. Schema: `id`, `key` (sort order), `duration`, `company`, `client`, `mission`, `context`, `role`, `tasks[]`, `technologies[]`, `results[]`.
 
 ### Layout Pattern
