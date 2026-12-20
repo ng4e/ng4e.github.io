@@ -18,6 +18,9 @@ const published = JSON.parse(readFileSync(new URL("./published.json", import.met
 const pages = [
   "/",
   ...(EN_HOME ? ["/en/"] : []),
+  // WEB-IMPL-25: the experiences pages carry the client logos and must score 95 too.
+  "/experiences/",
+  "/en/experiences/",
   ...published.flatMap((slug) => [`/realisations/${slug}/`, `/en/work/${slug}/`]),
 ];
 
