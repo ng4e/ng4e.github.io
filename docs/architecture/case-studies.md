@@ -255,6 +255,7 @@ regexes and string search. Every rule names itself and the offending file on fai
 | C16 | On the homes and both product indexes, each `<article data-case-study-entry>` has exactly one link (to its case study), exactly one `<p>` and no list; that paragraph is the text of `<section data-case-study-summary>`, the first section of the case-study page; the homes list exactly the slugs of `published.json` | centred layout | 2026-12-19, summary 2026-12-20 |
 | C17 | On `/experiences` pages: ids `expertises`, `references` in that order; no `<svg>` in `<main>`; one closed `<details>` per mission and every mission has an `id`; the client logos are the list `#clients` inside `references`, before the first mission, each with an `alt`; a LinkedIn link with `data-umami-event-placement="experiences"` | centred layout | 2026-12-19 |
 | C18 | `/expertises/` and `/en/expertises/` are meta-refresh redirects to the experiences pages; no other page links to them; `sitemap-0.xml` does not list them | centred layout | 2026-12-19 |
+| C19 | On every blog post page (`/blog/<post>/`, `/en/blog/<post>/`): each `<img>` in the `<article>` has a non-empty `alt`, `loading="lazy"`, `width` and `height`, and the built file its `src` points to is 200,000 bytes or less; a post with no picture passes | blog pictures | 2026-12-20 |
 
 C9 and C13 read the product count of the home metrics band; they were removed with it on 2026-12-19.
 
