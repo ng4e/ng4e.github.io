@@ -217,9 +217,18 @@ co-authored; PR #27 and #28, "two tasks"; stack 10 vs 10, same order. All match.
 | a3 | In September, two tasks (PR #27 and #28) were carried out by GambeTech's in-house orchestrator, autonomous agents in a sandbox. | En septembre, deux tâches (PR #27 et #28) ont été menées par l'orchestrateur maison de GambeTech, des agents autonomes dans un bac à sable. | faithful |
 | a4 | The product does not use AI: points and rankings are rules written in the code. | Le produit n'utilise pas d'IA : points et classements sont des règles écrites dans le code. | faithful |
 | a5 | Product choices and merges stayed human. | Les choix produit et les fusions sont restés humains. | faithful |
-| stack | 10 items | 10 items | faithful: same order; product names kept, three descriptions translated ("serverless functions", "e-mail code", "match data") |
+| s1 | TypeScript | TypeScript | faithful (name kept) |
+| s2 | Vue 3 (Pinia, vue-router) | Vue 3 (Pinia, vue-router) | faithful |
+| s3 | Vite | Vite | faithful |
+| s4 | Turso (libSQL) | Turso (libSQL) | faithful |
+| s5 | Vercel (serverless functions, Cron) | Vercel (fonctions serverless, Cron) | faithful (description translated) |
+| s6 | Supabase Auth (e-mail code) | Supabase Auth (code par e-mail) | faithful (description translated) |
+| s7 | openfootball (match data) | openfootball (données des matchs) | faithful (description translated) |
+| s8 | Vitest | Vitest | faithful |
+| s9 | Playwright | Playwright | faithful |
+| s10 | Bitbucket Pipelines | Bitbucket Pipelines | faithful |
 
-Counts: 43 rows, 42 faithful, 0 loosened, 1 added (b8, a gloss), 0 dropped. FR sentences dropped from EN: **none**.
+Counts: 52 rows (stack item by item), 51 faithful, 0 loosened, 1 added (b8, a gloss), 0 dropped. FR sentences dropped from EN: **none**.
 Added (no FR source): the gloss ("since I joined") in b8. Wording is not changed here; the founder decides
 at the v1 → develop review.
 
@@ -272,7 +281,7 @@ Green. `git status` shows only this file (checked before the commit). No product
 | 7 | Meta description (cut at 154 + « … ») | PASS, finding 2 |
 | 8 | The checks fail on 7 altered copies, pass on the control | PASS |
 | 9 | Lighthouse ≥ 95 in four categories, both pages | PASS |
-| 10 | EN against FR: 42 faithful, 0 loosened, 1 added, 0 dropped | PASS |
+| 10 | EN against FR: 51 faithful, 0 loosened, 1 added, 0 dropped | PASS |
 | 11 | Gate | green |
 
 **Overall: PASS**, with step 4's `curl` as written not run (C5 gave 200).
