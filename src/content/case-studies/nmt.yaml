@@ -1,0 +1,80 @@
+# FR: the founder's text (WEB-FT-08). EN: agent draft that follows the FR, awaiting the founder's review.
+# `summary` (« En bref »): agent draft of 20 Dec 2026 from the text, no added fact; not yet read by the founder (FR and EN).
+slug: nmt
+kind: product
+order: 5
+draft: false
+fr:
+  title: NMT — l'arbre généalogique et le journal de gratitude de ma famille
+  summary: >-
+    NMT est une application mobile pour les familles bamoun et leur diaspora : un arbre généalogique pour savoir « qui est qui », et un journal de gratitude. Elle est en construction : le serveur tourne en préproduction et la diffusion est en test interne sur Google Play.
+  problem: |
+    Dans les familles bamoun de Foumban, au Cameroun, et dans leur diaspora, la mémoire de la famille passe par un groupe WhatsApp.
+    Les mémoires y sont gardées, puis republiées à dates fixes : anniversaire d'un décès, réussite scolaire, diplôme.
+
+    Ce qui manque, c'est le « qui est qui ». Les plus jeunes et ceux qui vivent loin ne savent pas relier un visage à une personne et à son lien de parenté.
+    Les essais pour mettre de l'ordre n'ont pas tenu : un arbre dessiné sur papier, un tableur, un album photo partagé. Aucun n'a atteint toute la famille.
+  built: |
+    NGAMBEKET Moving Together est une application mobile et son serveur. Le téléphone permet de gérer l'arbre, le journal de gratitude, les alertes.
+
+    Le serveur déduit les liens : parents, conjoint, génération. Le serveur suit une architecture hexagonale, découpée par domaine : authentification, utilisateurs, famille, journal, alertes.
+    Des tests ArchUnit vérifient que les frontières des différents domaines sont respectés.
+  production: |
+    NMT est en construction. Le serveur tourne en préproduction : un conteneur Docker sur une machine Oracle Cloud, derrière Caddy Web Server.
+
+    La base PostgreSQL et les photos sont chez Supabase, en Irlande. La diffusion en test interne sur Google Play.
+  stack:
+    - Flutter (Dart)
+    - Spring Boot 4 (Java 21)
+    - PostgreSQL (Supabase)
+    - Redis
+    - Vonage Verify (codes SMS)
+    - Supabase Storage (compatible S3)
+    - Docker et Caddy sur Oracle Cloud
+    - Bitbucket Pipelines
+    - Sentry
+  role: |
+    NMT est un produit de GambeTech, porté avec l'association Pirien.
+    GambeTech a tenu toute la partie technique : cadrage du produit, architecture, développement, déploiement et essais sur terminaux.
+  ai: |
+    L'IA a servi à toute la conception et la construction.
+
+    Les écrans, la charte graphique et le logo ont été conçus avec Claude Design.
+    Le cadrage, les corrections sont faites par des agents, lancés par l'orchestrateur maison de GambeTech ou dans des sessions Claude Code.
+en:
+  title: NMT — my family's tree and gratitude journal
+  summary: >-
+    NMT is a mobile app for Bamoun families and their diaspora: a family tree to know “who is who”, and a gratitude journal. It is under construction: the server runs in pre-production and distribution is in internal testing on Google Play.
+  problem: |
+    In Bamoun families from Foumban, in Cameroon, and in their diaspora, the family's memory goes through a WhatsApp group.
+    Memories are kept there, then posted again on fixed dates: the anniversary of a death, success at school, a degree.
+
+    What is missing is the “who is who”. The youngest and those who live far away cannot link a face to a person and to their family tie.
+    Attempts to put things in order did not last: a tree drawn on paper, a spreadsheet, a shared photo album. None of them reached the whole family.
+  built: |
+    NGAMBEKET Moving Together is a mobile app and its server. The phone is used to manage the tree, the gratitude journal and the alerts.
+
+    The server deduces the ties: parents, spouse, generation. The server follows a hexagonal architecture, split by domain: authentication, users, family, journal, alerts.
+    ArchUnit tests check that the boundaries between the domains are respected.
+  production: |
+    NMT is under construction. The server runs in pre-production: a Docker container on an Oracle Cloud machine, behind Caddy Web Server.
+
+    The PostgreSQL database and the photos are at Supabase, in Ireland. Distribution is in internal testing on Google Play.
+  stack:
+    - Flutter (Dart)
+    - Spring Boot 4 (Java 21)
+    - PostgreSQL (Supabase)
+    - Redis
+    - Vonage Verify (SMS codes)
+    - Supabase Storage (S3-compatible)
+    - Docker and Caddy on Oracle Cloud
+    - Bitbucket Pipelines
+    - Sentry
+  role: |
+    NMT is a GambeTech product, carried with the Pirien association.
+    GambeTech handled the whole technical side: product framing, architecture, development, deployment and testing on devices.
+  ai: |
+    AI was used for all of the design and the building.
+
+    The screens, the visual identity and the logo were designed with Claude Design.
+    The framing and the fixes are done by agents, launched by GambeTech's in-house orchestrator or in Claude Code sessions.
